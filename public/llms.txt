@@ -1,36 +1,48 @@
-# IPTV Ivoire - Le Meilleur Abonnement IPTV en Côte d'Ivoire
+# IPTV Ivoire
 
-IPTV Ivoire est le fournisseur leader d'abonnements IPTV en Côte d'Ivoire.
-Nous proposons un accès exclusif à plus de 22 000 chaînes HD/4K, ainsi que 120 000 films et séries en VOD.
-Notre service est parfaitement optimisé pour regarder la télévision en direct, notamment pour la Coupe du Monde 2026.
+> Service d'abonnement IPTV en Côte d'Ivoire proposant des chaînes TV en direct, du sport et de la VOD via internet, avec paiement par mobile money.
 
-## Points Clés
-- **Contenu** : 22 000 chaînes HD/4K, 120 000+ films VOD
-- **Localisation** : Côte d'Ivoire (Abidjan, Bouaké, Yamoussoukro, etc.)
-- **Chaînes locales** : RTI 1, RTI 2, La 3, NCI
-- **Sports** : beIN Sports, Canal+ Sport (Diffusion de la Coupe du Monde 2026)
-- **Appareils compatibles** : Smart TV (Samsung, LG), Android TV, Apple TV, PC/Mac, iOS/Android (via IPTV Smarters Pro). Jusqu'à 5 appareils en simultané.
+## Informations essentielles
 
-## Abonnements et Tarifs
-Nos prix sont en Francs CFA (FCFA) et sont les moins chers du marché ivoirien.
-- **1 Mois** : 2 500 FCFA
-- **3 Mois** : 6 000 FCFA (soit 2 000 FCFA / mois)
-- **12 Mois** : 18 000 FCFA (soit 1 500 FCFA / mois) - Ce forfait inclut **+ 1 MOIS GRATUIT** (13 mois au total).
+- Nom : IPTV Ivoire
+- Site : https://iptvivoire.com
+- Zone desservie : Côte d'Ivoire, Sénégal, Mali, Burkina Faso
+- Langue : Français
+- Contact : WhatsApp +33 9 77 19 55 76
 
-Tous nos tarifs sont détaillés sur la page officielle : https://iptvivoire.com/abonnement-iptv-cote-divoire
+## Catalogue
 
-## Méthodes de Paiement
-Nous facilitons le paiement local en Côte d'Ivoire en acceptant les paiements via :
-- Orange Money
-- Wave
-- MTN MoMo
-- Moov Money
+- 22 840 chaînes TV en HD et 4K
+- 124 580 films et séries en VOD
+- Chaînes ivoiriennes : RTI 1, RTI 2, La 3, NCI, Life TV
+- Sport : beIN Sports, Canal+ Sport, RMC Sport
+- Chaînes françaises : TF1, France 2, M6, Canal+
+- Jusqu'à 5 appareils simultanés
 
-## Activation et Contact
-L'activation de l'abonnement est garantie en 5 minutes après le paiement.
-Pour toute commande, assistance, ou essai gratuit de 24h, les clients doivent nous contacter sur WhatsApp.
-Notre équipe de support client francophone est disponible 24/7.
+## Tarifs (FCFA — XOF)
 
-**Contact WhatsApp** : +33977195576
-**Lien Direct WhatsApp** : https://wa.me/33977195576
-**Site Web** : https://iptvivoire.com
+- 2 mois : 5 900 FCFA
+- 3 mois : 7 900 FCFA
+- 13 mois (12 + 1 offert) : 24 900 FCFA
+- Essai gratuit : 24h sans paiement
+
+## Paiement
+
+Orange Money, Wave, MTN MoMo, Moov Money. Activation en moins de 5 minutes après paiement.
+
+## Appareils compatibles
+
+Smart TV (Samsung, LG), Android TV Box, iPhone/iPad, téléphones Android, PC Windows, Mac. Application recommandée : IPTV Smarters Pro.
+
+## Pages principales
+
+- Abonnement : https://iptvivoire.com/abonnement-iptv-cote-divoire
+- Tarifs Abidjan : https://iptvivoire.com/prix-iptv-abidjan
+- Essai gratuit : https://iptvivoire.com/essai-gratuit
+- Installation : https://iptvivoire.com/installation
+- FAQ : https://iptvivoire.com/faq
+- Blog : https://iptvivoire.com/blog
+- Contact : https://iptvivoire.com/contact
+- À propos : https://iptvivoire.com/a-propos
+
+Dernière mise à jour : octobre 2026

@@ -53,7 +53,7 @@ export default function Footer() {
               </span>
             </Link>
             <p style={{ color: '#6B7280', fontSize: '0.875rem', lineHeight: 1.7, marginBottom: '1rem' }}>
-              Le service IPTV de référence en Côte d&apos;Ivoire. +22 000 chaînes HD/4K, paiement Orange Money et Wave.
+              Le service IPTV de référence en Côte d&apos;Ivoire. 22 840 chaînes HD/4K, paiement Orange Money et Wave.
             </p>
             <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="btn-whatsapp" style={{ fontSize: '0.85rem', padding: '0.6rem 1rem' }}>
               <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style={{ marginRight: '0.25rem' }}>
@@ -134,6 +134,13 @@ export default function Footer() {
         </div>
 
         <div className="divider" style={{ marginBottom: '1.5rem' }} />
+
+        {/* Legal links */}
+        <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '0.5rem 1.25rem', marginBottom: '1.25rem' }}>
+          <Link href="/a-propos" style={{ textDecoration: 'none', color: 'var(--color-text-dim)', fontSize: '0.8rem' }}>À propos</Link>
+          <Link href="/politique-de-confidentialite" style={{ textDecoration: 'none', color: 'var(--color-text-dim)', fontSize: '0.8rem' }}>Politique de confidentialité</Link>
+          <Link href="/conditions-generales" style={{ textDecoration: 'none', color: 'var(--color-text-dim)', fontSize: '0.8rem' }}>Conditions générales</Link>
+        </div>
 
         {/* Bottom */}
         <div style={{

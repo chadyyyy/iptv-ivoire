@@ -9,7 +9,7 @@ import { getFAQSchema, getBreadcrumbSchema, getProductSchema } from '@/lib/schem
 export const metadata: Metadata = {
   robots: { index: false, follow: true },
   title: "IPTV Anyama 2026 — 4K dès 5 900 FCFA",
-  description: "IPTV Anyama : +22 840 chaînes en 4K. Paiement sécurisé Wave & Orange Money, prix en FCFA, activation en 5 min. Fonctionne à Christiankoi, Belle-Ville, Résidentiel.",
+  description: "IPTV Anyama : 22 840 chaînes 4K, paiement Wave & Orange Money. Activation en 5 min à Christiankoi, Belle-Ville. Dès 5 900 FCFA.",
   keywords: ['iptv anyama', 'abonnement iptv anyama', 'fournisseur iptv anyama', 'iptv christiankoi', 'iptv residential anyama', 'installateur iptv anyama', 'iptv 4k anyama'],
   alternates: { canonical: 'https://iptvivoire.com/iptv-anyama' },
   openGraph: {
@@ -25,7 +25,7 @@ const faqs = [
   { q: "Comment payer mon abonnement IPTV à Anyama ?", a: "Vous pouvez payer directement via Wave ou Orange Money. C'est rapide, sans frais supplémentaires, et l'activation se fait en 5 minutes après validation sur WhatsApp." },
   { q: "Quelles sont les chaînes ivoiriennes incluses ?", a: "L'abonnement inclut RTI 1, RTI 2, La 3, NCI, Life TV, A+ Ivoire ainsi que toutes les grandes chaînes de la TNT ivoirienne et d'Afrique de l'Ouest." },
   { q: "Est-ce compatible avec les box Android et Smart TV à Anyama ?", a: "Absolument. Notre service est compatible avec les téléviseurs connectés (Samsung, LG, Hisense), Box Android TV, téléphones, ordinateurs et tablettes. Nous vous fournissons un guide complet d'installation sur WhatsApp." },
-  { q: "Puis-je regarder les matchs de les Grands Championnats ?", a: "Oui. Toutes les chaînes de diffusion internationales (beIN Sports, Canal+, TF1) sont disponibles en qualité 4K Ultra-Stable pour suivre les Éléphants et l'intégralité de les Grands Championnats." },
+  { q: "Puis-je regarder les matchs des Grands Championnats ?", a: "Oui. Toutes les chaînes de diffusion internationales (beIN Sports, Canal+, TF1) sont disponibles en qualité 4K Ultra-Stable pour suivre les Éléphants et l'intégralité des Grands Championnats." },
   { q: "Quels sont les tarifs de l'IPTV à Anyama ?", a: "Nos forfaits : Offre 2 mois à 5 900 FCFA, 3 mois à 7 900 FCFA, et l'abonnement annuel (13 mois) à seulement 24 900 FCFA." },
   { q: "Est-ce qu'il y a un service client disponible ?", a: "Oui, nous offrons une assistance VIP 24/7 sur WhatsApp. Nos techniciens vous aident à configurer votre appareil à distance en quelques minutes." },
 ]
@@ -41,23 +41,12 @@ export default function IPTVAnyamaPage() {
     price: '7900',
     description: "IPTV Anyama 3 mois à 7 900 FCFA. 22 840 chaînes HD/4K, VOD 124 580 films. Wave & Orange Money. Activation en 5 min.",
   })
-  const localBizSchema = {
-    '@context': 'https://schema.org', '@type': 'LocalBusiness',
-    name: 'IPTV Ivoire — Anyama', url: 'https://iptvivoire.com/iptv-anyama',
-    image: 'https://iptvivoire.com/cities/anyama.jpg',
-    priceRange: '5900-24900 FCFA', currenciesAccepted: 'XOF',
-    paymentAccepted: 'Orange Money, Wave, MTN MoMo, Moov Money',
-    areaServed: { '@type': 'City', name: 'Anyama', containedInPlace: { '@type': 'Country', name: "Côte d'Ivoire" } },
-    address: { '@type': 'PostalAddress', addressCountry: 'CI', addressLocality: 'Anyama' },
-    openingHoursSpecification: { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'], opens: '00:00', closes: '23:59' },
-  }
 
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(productSchema) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(localBizSchema) }} />
 
       <style>{`
         .ab{--ink:#0f172a;--ink2:#475569;--mut:#64748b;--line:#e6e8f0;
@@ -213,7 +202,7 @@ export default function IPTVAnyamaPage() {
             <span className="eyebrow">IPTV Anyama</span>
             <h2>Le leader du streaming IPTV à Anyama et environs</h2>
             <p>Anyama, la célèbre cité de la cola, connaît une transition majeure dans la manière de consommer le divertissement télévisuel. Fini les soucis d&apos;antennes paraboliques perturbées par les intempéries tropicales. Grâce aux connexions fibre et aux réseaux 4G d&apos;Orange, MTN et Moov, la technologie IPTV vous offre une qualité d&apos;image stable en haute définition et en 4K.</p>
-            <p>Notre service **Stream-Stable™** avec technologie anti-freeze avancée assure une fluidité totale lors de la retransmission des événements sportifs les plus attendus de l&apos;année, y compris l&apos;intégralité de les Grands Championnats. Du quartier Christiankoi à Belle-Ville, en passant par le Résidentiel et Schneider, nos clients profitent d&apos;une expérience de visionnage haut de gamme sans aucun ralentissement.</p>
+            <p>Notre service **Stream-Stable™** avec technologie anti-freeze avancée assure une fluidité totale lors de la retransmission des événements sportifs les plus attendus de l&apos;année, y compris l&apos;intégralité des Grands Championnats. Du quartier Christiankoi à Belle-Ville, en passant par le Résidentiel et Schneider, nos clients profitent d&apos;une expérience de visionnage haut de gamme sans aucun ralentissement.</p>
           </section>
 
           {/* ── 4. CHANNELS BLOCK ── */}

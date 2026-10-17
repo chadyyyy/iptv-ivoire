@@ -8,7 +8,7 @@ import { getFAQSchema, getBreadcrumbSchema, getProductSchema } from '@/lib/schem
 
 export const metadata: Metadata = {
   title: "IPTV Abidjan 2026 — 4K dès 5 900 FCFA",
-  description: "IPTV Abidjan : 22 840 chaînes en 4K, paiement Wave & Orange Money sécurisé, prix en FCFA. Activation immédiate. Fonctionne à Cocody, Plateau, Yopougon, Abobo. Meilleur service IPTV à Abidjan 2026.",
+  description: "IPTV Abidjan : 22 840 chaînes 4K, paiement Wave & Orange Money. Activation immédiate à Cocody, Plateau, Yopougon, Abobo. Dès 5 900 FCFA.",
   keywords: ['iptv abidjan', 'abonnement iptv abidjan', 'fournisseur iptv abidjan', 'iptv cocody', 'iptv yopougon', 'iptv plateau abidjan', 'installateur iptv abidjan', 'iptv 4k abidjan'],
   alternates: { canonical: 'https://iptvivoire.com/iptv-abidjan' },
   openGraph: {
@@ -40,23 +40,12 @@ export default function IPTVAbidjanPage() {
     price: '7900',
     description: "IPTV Abidjan 3 mois à 7 900 FCFA. 22 840 chaînes HD/4K, VOD 124 580 films. Wave & Orange Money. Activation en 5 min.",
   })
-  const localBizSchema = {
-    '@context': 'https://schema.org', '@type': 'LocalBusiness',
-    name: 'IPTV Ivoire — Abidjan', url: 'https://iptvivoire.com/iptv-abidjan',
-    image: 'https://iptvivoire.com/cities/abidjan.jpg',
-    priceRange: '5900-24900 FCFA', currenciesAccepted: 'XOF',
-    paymentAccepted: 'Wave, Orange Money, MTN MoMo, Moov Money',
-    areaServed: { '@type': 'City', name: 'Abidjan', containedInPlace: { '@type': 'Country', name: "Côte d'Ivoire" } },
-    address: { '@type': 'PostalAddress', addressCountry: 'CI', addressLocality: 'Abidjan' },
-    openingHoursSpecification: { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'], opens: '00:00', closes: '23:59' },
-  }
 
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(productSchema) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(localBizSchema) }} />
 
       <style>{`
         .ab{--ink:#0f172a;--ink2:#475569;--mut:#64748b;--line:#e6e8f0;

@@ -2,8 +2,8 @@ import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
   title: "IPTV Côte d'Ivoire — Abonnement dès 5 900 FCFA (2026)",
-  description: "Meilleur abonnement IPTV en Côte d'Ivoire. 22 840 chaînes HD/4K, 124 580 VOD. Dès 5 900 FCFA. Paiement Wave & Orange Money. Activation en 5 min. Fournisseur IPTV #1 à Abidjan.",
-  keywords: ['iptv cote d ivoire', 'iptv côte d ivoire', 'abonnement iptv côte d ivoire', 'fournisseur iptv côte d ivoire', 'iptv abidjan', 'télé ip', 'abonnement iptv 12 mois côte d ivoire', 'iptv coupe du monde 2026', 'iptv orange money', 'iptv wave ci'],
+  description: "Meilleur abonnement IPTV en Côte d'Ivoire. 22 840 chaînes HD/4K, 124 580 VOD. Dès 5 900 FCFA. Paiement Wave & Orange Money. Activation en 5 min. Fournisseur IPTV #1 en CI.",
+  keywords: ['iptv cote d ivoire', 'iptv côte d ivoire', 'abonnement iptv côte d ivoire', 'fournisseur iptv côte d ivoire', 'abonnement iptv', 'télé ip', 'abonnement iptv 12 mois côte d ivoire', 'iptv coupe du monde 2026', 'iptv orange money', 'iptv wave ci'],
   alternates: {
     canonical: 'https://iptvivoire.com/abonnement-iptv-cote-divoire',
   },

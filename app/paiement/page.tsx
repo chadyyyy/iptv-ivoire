@@ -2,11 +2,13 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
+import Breadcrumbs from '@/components/Breadcrumbs'
 import { WHATSAPP_URL } from '@/lib/seo'
 
 export const metadata: Metadata = {
   title: "Paiement IPTV : Wave, Orange Money, MTN",
   description: "Payez votre abonnement IPTV avec Orange Money, Wave, MTN MoMo ou Moov Money en Côte d'Ivoire. Instructions étape par étape. Activation immédiate.",
+  alternates: { canonical: 'https://iptvivoire.com/paiement' },
 }
 
 const methods = [
@@ -19,7 +21,7 @@ const methods = [
       "Nous vous communiquons le numéro Orange Money destinataire",
       "Composez *144# ou ouvrez votre appli Orange Money",
       "Sélectionnez « Transfert d'argent » et entrez le numéro reçu",
-      "Entrez le montant exact (2 500, 6 000 ou 18 000 FCFA)",
+      "Entrez le montant exact (5 900, 7 900 ou 24 900 FCFA)",
       "Confirmez avec votre code PIN Orange Money",
       "Envoyez la capture d'écran de confirmation sur WhatsApp",
       "Recevez vos codes d'accès IPTV en moins de 5 minutes !",
@@ -63,6 +65,7 @@ export default function PaiementPage() {
       <main>
         <section className="section geo-pattern">
           <div className="container">
+            <Breadcrumbs items={[{ name: 'Accueil', href: '/' }, { name: 'Paiement', href: '/paiement' }]} />
             <div style={{ textAlign: 'center', marginBottom: '3rem' }}>
               <span className="section-label">Paiement</span>
               <h1 className="section-title" style={{ fontSize: 'clamp(1.75rem, 4.5vw, 3rem)' }}>

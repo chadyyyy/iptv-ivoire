@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
+import Breadcrumbs from '@/components/Breadcrumbs'
 import { WHATSAPP_URL } from '@/lib/seo'
 
 const deviceGuides: Record<string, {
@@ -17,7 +18,7 @@ const deviceGuides: Record<string, {
       { title: "Ouvrez l'application", details: "Lancez IPTV Smarters Pro depuis le menu applications de votre TV." },
       { title: "Sélectionnez 'Login with Xtream Codes API'", details: "Choisissez cette option dans l'écran de connexion." },
       { title: "Entrez vos identifiants", details: "Saisissez l'URL du serveur, le nom d'utilisateur et le mot de passe que vous avez reçus sur WhatsApp après votre abonnement." },
-      { title: "Chargement des chaînes", details: "L'application charge automatiquement les +22 000 chaînes. Cela prend 1 à 2 minutes selon votre connexion." },
+      { title: "Chargement des chaînes", details: "L'application charge automatiquement les 22 840 chaînes. Cela prend 1 à 2 minutes selon votre connexion." },
       { title: "Profitez !", details: "Naviguez dans les catégories : Chaînes Ivoiriennes, Sport, Cinéma, etc. Bonne télévision !" },
     ],
   },
@@ -31,7 +32,7 @@ const deviceGuides: Record<string, {
       { title: "Lancez l'application", details: "Ouvrez IPTV Smarters Pro et acceptez les conditions d'utilisation." },
       { title: "Connectez-vous avec vos identifiants", details: "Sélectionnez « Login with Xtream Codes API » et entrez l'URL, le nom d'utilisateur et le mot de passe reçus sur WhatsApp." },
       { title: "Chargement de la liste", details: "Les chaînes se chargent automatiquement. Attendez 1-2 minutes." },
-      { title: "Regardez !", details: "Profitez des +22 000 chaînes HD et 4K, et de la VOD avec 120 000+ films." },
+      { title: "Regardez !", details: "Profitez des 22 840 chaînes HD et 4K, et de la VOD avec 124 580 films." },
     ],
   },
   'iphone': {
@@ -56,7 +57,7 @@ const deviceGuides: Record<string, {
       { title: "Alternative : Navigateur web", details: "Vous pouvez aussi utiliser notre lecteur web directement depuis votre navigateur (Chrome, Firefox, Safari)." },
       { title: "Importez la liste M3U", details: "Entrez l'URL M3U que nous vous envoyons via WhatsApp dans le lecteur de votre choix." },
       { title: "Ou utilisez Xtream Codes", details: "Dans IPTV Smarters pour Windows, sélectionnez « Login with Xtream Codes » et entrez vos identifiants." },
-      { title: "Chargez et profitez", details: "La liste des +22 000 chaînes se charge automatiquement. Regardez en plein écran !" },
+      { title: "Chargez et profitez", details: "La liste des 22 840 chaînes se charge automatiquement. Regardez en plein écran !" },
     ],
   },
   'iptv-smarters-pro': {
@@ -87,8 +88,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const guide = deviceGuides[device]
   if (!guide) return {}
   return {
-    title: `Installation IPTV sur ${guide.name} — Côte d'Ivoire`,
+    title: `IPTV sur ${guide.name} — Guide CI`,
     description: guide.description,
+    alternates: { canonical: `https://iptvivoire.com/installation/${device}` },
   }
 }
 
@@ -103,6 +105,7 @@ export default async function DeviceGuidePage({ params }: Props) {
       <main>
         <section className="section geo-pattern">
           <div className="container" style={{ maxWidth: '760px' }}>
+            <Breadcrumbs items={[{ name: 'Accueil', href: '/' }, { name: 'Installation', href: '/installation' }, { name: guide.name, href: `/installation/${device}` }]} />
             <div style={{ marginBottom: '2rem' }}>
               <span className="section-label">Guide Installation</span>
               <div style={{ fontSize: '3rem', margin: '1rem 0 0.5rem' }}>{guide.emoji}</div>

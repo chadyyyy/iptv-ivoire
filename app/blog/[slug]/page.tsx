@@ -5,7 +5,8 @@ import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import { WHATSAPP_URL } from '@/lib/seo'
 import { getArticleSchema, getBreadcrumbSchema } from '@/lib/schema'
-import { getAllSlugs, getPostBySlug } from '@/lib/blog'
+import { getAllSlugs, getPostBySlug, getRelatedPosts } from '@/lib/blog'
+import { AUTHOR } from '@/lib/author'
 import { MDXRemote } from 'next-mdx-remote/rsc'
 import remarkGfm from 'remark-gfm'
 import Image from 'next/image'
@@ -34,7 +35,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       type: 'article',
       publishedTime: post.publishedAt,
       modifiedTime: post.updatedAt,
-      authors: ['IPTV Ivoire'],
+      authors: [AUTHOR.name],
       images: [{ url: post.image, width: 1200, height: 630 }],
     },
   }
@@ -45,7 +46,8 @@ export default async function BlogPostPage({ params }: Props) {
   const post = getPostBySlug(slug)
   if (!post) notFound()
 
-  const schema = getArticleSchema(post)
+  const relatedPosts = getRelatedPosts(slug)
+  const schema = getArticleSchema({ ...post, image: post.image })
   const breadcrumbSchema = getBreadcrumbSchema([
     { name: 'Accueil', url: 'https://iptvivoire.com' },
     { name: 'Blog', url: 'https://iptvivoire.com/blog' },
@@ -94,12 +96,20 @@ export default async function BlogPostPage({ params }: Props) {
 
               <div style={{ display: 'flex', alignItems: 'center', gap: '1.25rem', flexWrap: 'wrap' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                  <div style={{ width: 32, height: 32, background: 'linear-gradient(135deg, #F97316, #EA580C)', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'Outfit, sans-serif', fontWeight: 800, color: 'var(--color-text)', fontSize: '0.75rem' }}>IV</div>
-                  <span style={{ color: '#9CA3AF', fontSize: '0.85rem', fontFamily: 'Outfit, sans-serif', fontWeight: 600 }}>IPTV Ivoire</span>
+                  <div style={{ width: 32, height: 32, background: 'linear-gradient(135deg, #F97316, #EA580C)', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'Outfit, sans-serif', fontWeight: 800, color: 'white', fontSize: '0.7rem' }}>{AUTHOR.initials}</div>
+                  <div style={{ display: 'flex', flexDirection: 'column' }}>
+                    <span style={{ color: 'var(--color-text)', fontSize: '0.85rem', fontFamily: 'Outfit, sans-serif', fontWeight: 700, lineHeight: 1.2 }}>{AUTHOR.name}</span>
+                    <span style={{ color: '#6B7280', fontSize: '0.72rem', fontFamily: 'Outfit, sans-serif' }}>{AUTHOR.role}</span>
+                  </div>
                 </div>
                 <span style={{ color: '#6B7280', fontSize: '0.82rem' }}>
-                  {new Date(post.publishedAt).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })}
+                  Publié le {new Date(post.publishedAt).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })}
                 </span>
+                {post.updatedAt !== post.publishedAt && (
+                  <span style={{ color: '#6B7280', fontSize: '0.82rem' }}>
+                    · Mis à jour le {new Date(post.updatedAt).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })}
+                  </span>
+                )}
                 <span style={{ color: '#6B7280', fontSize: '0.82rem' }}>⏱ {post.readingTime}</span>
               </div>
               
@@ -125,6 +135,16 @@ export default async function BlogPostPage({ params }: Props) {
                 />
               </div>
 
+              {/* Author bio card */}
+              <div className="card" style={{ marginTop: '3rem', display: 'flex', gap: '1rem', alignItems: 'flex-start', padding: '1.5rem' }}>
+                <div style={{ width: 52, height: 52, minWidth: 52, background: 'linear-gradient(135deg, #F97316, #EA580C)', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'Outfit, sans-serif', fontWeight: 800, color: 'white', fontSize: '1rem' }}>{AUTHOR.initials}</div>
+                <div>
+                  <div style={{ fontFamily: 'Outfit, sans-serif', fontWeight: 800, color: 'var(--color-text)', fontSize: '1rem', marginBottom: '0.15rem' }}>{AUTHOR.name}</div>
+                  <div style={{ color: '#F97316', fontSize: '0.8rem', fontFamily: 'Outfit, sans-serif', fontWeight: 600, marginBottom: '0.5rem' }}>{AUTHOR.role}</div>
+                  <p style={{ color: '#9CA3AF', fontSize: '0.85rem', lineHeight: 1.7, margin: 0 }}>{AUTHOR.bio}</p>
+                </div>
+              </div>
+
               {/* CTA after article */}
               <div className="card" style={{ marginTop: '3rem', textAlign: 'center', background: 'rgba(249,115,22,0.05)', border: '1px solid rgba(249,115,22,0.2)' }}>
                 <h2 style={{ fontFamily: 'Outfit, sans-serif', fontWeight: 800, color: 'var(--color-text)', fontSize: '1.3rem', marginBottom: '0.75rem' }}>
@@ -141,32 +161,40 @@ export default async function BlogPostPage({ params }: Props) {
                 </div>
               </div>
 
-              {/* Internal links — SEO keyword-rich anchors */}
-              <nav aria-label="Articles connexes" style={{ marginTop: '2.5rem', padding: '1.5rem', background: 'var(--color-surface-2)', borderRadius: '12px', border: '1px solid var(--color-border)' }}>
-                <h3 style={{ fontFamily: 'Outfit, sans-serif', fontWeight: 800, color: 'var(--color-text)', fontSize: '1rem', marginBottom: '1rem' }}>
+              {/* Related articles — dynamic based on keyword overlap */}
+              {relatedPosts.length > 0 && (
+                <section style={{ marginTop: '2.5rem' }}>
+                  <h3 style={{ fontFamily: 'Outfit, sans-serif', fontWeight: 800, color: 'var(--color-text)', fontSize: '1.15rem', marginBottom: '1.25rem' }}>
+                    Articles similaires
+                  </h3>
+                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1rem' }}>
+                    {relatedPosts.map(rp => (
+                      <Link key={rp.slug} href={`/blog/${rp.slug}`} style={{ textDecoration: 'none' }}>
+                        <div className="card" style={{ height: '100%', cursor: 'pointer', transition: 'border-color 0.2s' }}>
+                          <span className="badge badge-primary" style={{ marginBottom: '0.6rem', fontSize: '0.7rem' }}>{rp.category}</span>
+                          <h4 style={{ fontFamily: 'Outfit, sans-serif', fontWeight: 700, color: 'var(--color-text)', fontSize: '0.9rem', lineHeight: 1.4, marginBottom: '0.5rem' }}>
+                            {rp.title}
+                          </h4>
+                          <p style={{ color: '#6B7280', fontSize: '0.78rem', lineHeight: 1.5 }}>
+                            {rp.description.length > 100 ? rp.description.slice(0, 100) + '…' : rp.description}
+                          </p>
+                        </div>
+                      </Link>
+                    ))}
+                  </div>
+                </section>
+              )}
+
+              {/* Internal links to key pages */}
+              <nav aria-label="Pages utiles" style={{ marginTop: '1.5rem', padding: '1.25rem', background: 'var(--color-surface-2)', borderRadius: '12px', border: '1px solid var(--color-border)' }}>
+                <h3 style={{ fontFamily: 'Outfit, sans-serif', fontWeight: 800, color: 'var(--color-text)', fontSize: '0.95rem', marginBottom: '0.75rem' }}>
                   À lire aussi
                 </h3>
-                <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '0.65rem' }}>
-                  <li>
-                    <Link href="/abonnement-iptv-cote-divoire" style={{ color: '#F97316', textDecoration: 'none', fontFamily: 'Outfit, sans-serif', fontWeight: 700, fontSize: '0.9rem', display: 'inline-flex', alignItems: 'center', gap: '0.4rem' }}>
-                      → Abonnement IPTV Côte d&apos;Ivoire — Offre Grands Championnats
-                    </Link>
-                  </li>
-                  <li>
-                    <Link href="/blog/cote-divoire-coupe-du-monde-2026-streaming" style={{ color: '#F97316', textDecoration: 'none', fontFamily: 'Outfit, sans-serif', fontWeight: 700, fontSize: '0.9rem', display: 'inline-flex', alignItems: 'center', gap: '0.4rem' }}>
-                      → Regarder les Grands Championnats en IPTV en Côte d&apos;Ivoire
-                    </Link>
-                  </li>
-                  <li>
-                    <Link href="/blog/comment-installer-iptv-smarters-pro" style={{ color: '#F97316', textDecoration: 'none', fontFamily: 'Outfit, sans-serif', fontWeight: 700, fontSize: '0.9rem', display: 'inline-flex', alignItems: 'center', gap: '0.4rem' }}>
-                      → Comment installer IPTV Smarters Pro (Guide complet)
-                    </Link>
-                  </li>
-                  <li>
-                    <Link href="/blog/iptv-orange-money-wave-cote-divoire" style={{ color: '#F97316', textDecoration: 'none', fontFamily: 'Outfit, sans-serif', fontWeight: 700, fontSize: '0.9rem', display: 'inline-flex', alignItems: 'center', gap: '0.4rem' }}>
-                      → Payer son IPTV par Orange Money et Wave en Côte d&apos;Ivoire
-                    </Link>
-                  </li>
+                <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexWrap: 'wrap', gap: '0.5rem 1.25rem' }}>
+                  <li><Link href="/abonnement-iptv-cote-divoire" style={{ color: '#F97316', textDecoration: 'none', fontFamily: 'Outfit, sans-serif', fontWeight: 600, fontSize: '0.85rem' }}>→ Nos abonnements</Link></li>
+                  <li><Link href="/essai-gratuit" style={{ color: '#F97316', textDecoration: 'none', fontFamily: 'Outfit, sans-serif', fontWeight: 600, fontSize: '0.85rem' }}>→ Essai gratuit 24h</Link></li>
+                  <li><Link href="/installation" style={{ color: '#F97316', textDecoration: 'none', fontFamily: 'Outfit, sans-serif', fontWeight: 600, fontSize: '0.85rem' }}>→ Guides d&apos;installation</Link></li>
+                  <li><Link href="/paiement" style={{ color: '#F97316', textDecoration: 'none', fontFamily: 'Outfit, sans-serif', fontWeight: 600, fontSize: '0.85rem' }}>→ Paiement Mobile Money</Link></li>
                 </ul>
               </nav>
 

@@ -9,7 +9,7 @@ import { getFAQSchema, getBreadcrumbSchema, getProductSchema } from '@/lib/schem
 export const metadata: Metadata = {
   robots: { index: false, follow: true },
   title: "IPTV Bouaké 2026 — 4K dès 5 900 FCFA",
-  description: "IPTV Bouaké : 22 840 chaînes en 4K. Paiement Wave & Orange Money, prix en FCFA, activation en 5 min. Fonctionne à Commerce, Koko, Air France, Belleville, Dar es Salam.",
+  description: "IPTV Bouaké : 22 840 chaînes 4K, paiement Wave & Orange Money. Activation en 5 min à Commerce, Koko, Air France. Dès 5 900 FCFA.",
   keywords: ['iptv bouake', 'abonnement iptv bouake', 'fournisseur iptv bouake', 'iptv koko bouake', 'iptv commerce bouake', 'installateur iptv bouake', 'iptv 4k bouake'],
   alternates: { canonical: 'https://iptvivoire.com/iptv-bouake' },
   openGraph: {
@@ -26,7 +26,7 @@ const faqs = [
   { q: "L'IPTV est-il disponible dans tous les quartiers de Bouaké ?", a: "Absolument. Que vous soyez à Commerce, Koko, Air France (1, 2, 3), Belleville, Dar es Salam, Broukro, Kennedy, Ahougnansou, Zone, Nimbo ou N'Gattakro, notre service fonctionne partout tant que vous disposez d'une connexion internet." },
   { q: "Puis-je regarder RTI 1 et RTI 2 depuis Bouaké ?", a: "Oui, notre abonnement inclut toutes les chaînes ivoiriennes (RTI 1, RTI 2, La 3, NCI, Life TV, A+ Ivoire) ainsi que les grands bouquets internationaux de sport et divertissement (Canal+, beIN Sports, TF1, France 2, etc.)." },
   { q: "Sur quels appareils puis-je installer mon IPTV à Bouaké ?", a: "Le service est compatible avec les Smart TV (Samsung, LG, Sony, Hisense), les Box Android, les smartphones (Android & iPhone), les tablettes et les ordinateurs. Nous vous guidons gratuitement sur WhatsApp pour l'installation étape par étape." },
-  { q: "Quel abonnement IPTV choisir à Bouaké pour les Grands Championnats ?", a: "Pour toute la durée de les Grands Championnats (jusqu'au 19 juillet), l'offre 2 mois à 5 900 FCFA est idéale. Si vous voulez profiter d'un meilleur tarif mensuel, l'offre 3 mois à 7 900 FCFA est la plus populaire à Bouaké (soit 2 633 FCFA/mois)." },
+  { q: "Quel abonnement IPTV choisir à Bouaké pour les Grands Championnats ?", a: "Pour toute la durée des Grands Championnats (jusqu'au 19 juillet), l'offre 2 mois à 5 900 FCFA est idéale. Si vous voulez profiter d'un meilleur tarif mensuel, l'offre 3 mois à 7 900 FCFA est la plus populaire à Bouaké (soit 2 633 FCFA/mois)." },
   { q: "Combien de données consomme l'IPTV à Bouaké ?", a: "L'IPTV consomme environ 0,7 Go par heure en HD et 2,5 Go par heure en 4K. Une connexion internet mobile illimitée ou une box fibre est idéale pour une utilisation régulière sans stress de data." },
 ]
 
@@ -41,23 +41,12 @@ export default function IPTVMariageBouakePage() {
     price: '7900',
     description: "IPTV Bouaké 3 mois à 7 900 FCFA. 22 840 chaînes HD/4K, VOD 124 580 films. Wave & Orange Money. Activation en 5 min.",
   })
-  const localBizSchema = {
-    '@context': 'https://schema.org', '@type': 'LocalBusiness',
-    name: 'IPTV Ivoire — Bouaké', url: 'https://iptvivoire.com/iptv-bouake',
-    image: 'https://iptvivoire.com/cities/bouake.jpg',
-    priceRange: '5900-24900 FCFA', currenciesAccepted: 'XOF',
-    paymentAccepted: 'Wave, Orange Money, MTN MoMo, Moov Money',
-    areaServed: { '@type': 'City', name: 'Bouaké', containedInPlace: { '@type': 'Country', name: "Côte d'Ivoire" } },
-    address: { '@type': 'PostalAddress', addressCountry: 'CI', addressLocality: 'Bouaké' },
-    openingHoursSpecification: { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'], opens: '00:00', closes: '23:59' },
-  }
 
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(productSchema) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(localBizSchema) }} />
 
       <style>{`
         .ab{--ink:#0f172a;--ink2:#475569;--mut:#64748b;--line:#e6e8f0;

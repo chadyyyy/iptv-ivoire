@@ -9,7 +9,7 @@ import { getFAQSchema, getBreadcrumbSchema, getProductSchema } from '@/lib/schem
 export const metadata: Metadata = {
   robots: { index: false, follow: true },
   title: "IPTV Yamoussoukro 2026 — 4K Sans Coupure",
-  description: "IPTV Yamoussoukro : 22 840 chaînes en 4K. Paiement Wave & Orange Money, prix en FCFA, activation en 5 min. Fonctionne à Centre-ville, Habitat, N'Zuessy, Dioulakro.",
+  description: "IPTV Yamoussoukro : 22 840 chaînes 4K, paiement Wave & Orange Money. Activation en 5 min à Centre-ville, Habitat. Dès 5 900 FCFA.",
   keywords: ['iptv yamoussoukro', 'abonnement iptv yamoussoukro', 'fournisseur iptv yamoussoukro', 'iptv habitat yamoussoukro', 'iptv nzuessy yamoussoukro', 'installateur iptv yamoussoukro', 'iptv 4k yamoussoukro'],
   alternates: { canonical: 'https://iptvivoire.com/iptv-yamoussoukro' },
   openGraph: {
@@ -41,23 +41,12 @@ export default function IPTVMariageYamoussoukroPage() {
     price: '7900',
     description: "IPTV Yamoussoukro 3 mois à 7 900 FCFA. 22 840 chaînes HD/4K, VOD 124 580 films. Wave & Orange Money. Activation en 5 min.",
   })
-  const localBizSchema = {
-    '@context': 'https://schema.org', '@type': 'LocalBusiness',
-    name: 'IPTV Ivoire — Yamoussoukro', url: 'https://iptvivoire.com/iptv-yamoussoukro',
-    image: 'https://iptvivoire.com/cities/yamoussoukro.jpg',
-    priceRange: '5900-24900 FCFA', currenciesAccepted: 'XOF',
-    paymentAccepted: 'Wave, Orange Money, MTN MoMo, Moov Money',
-    areaServed: { '@type': 'City', name: 'Yamoussoukro', containedInPlace: { '@type': 'Country', name: "Côte d'Ivoire" } },
-    address: { '@type': 'PostalAddress', addressCountry: 'CI', addressLocality: 'Yamoussoukro' },
-    openingHoursSpecification: { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'], opens: '00:00', closes: '23:59' },
-  }
 
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(productSchema) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(localBizSchema) }} />
 
       <style>{`
         .ab{--ink:#0f172a;--ink2:#475569;--mut:#64748b;--line:#e6e8f0;

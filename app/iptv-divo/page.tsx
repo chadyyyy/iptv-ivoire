@@ -41,23 +41,12 @@ export default function IPTVDivoPage() {
     price: '7900',
     description: "IPTV Divo 3 mois à 7 900 FCFA. 22 840 chaînes HD/4K, VOD 124 580 films. Wave & Orange Money. Activation en 5 min.",
   })
-  const localBizSchema = {
-    '@context': 'https://schema.org', '@type': 'LocalBusiness',
-    name: 'IPTV Ivoire — Divo', url: 'https://iptvivoire.com/iptv-divo',
-    image: 'https://iptvivoire.com/cities/divo.jpg',
-    priceRange: '5900-24900 FCFA', currenciesAccepted: 'XOF',
-    paymentAccepted: 'Orange Money, Wave, MTN MoMo, Moov Money',
-    areaServed: { '@type': 'City', name: 'Divo', containedInPlace: { '@type': 'Country', name: "Côte d'Ivoire" } },
-    address: { '@type': 'PostalAddress', addressCountry: 'CI', addressLocality: 'Divo' },
-    openingHoursSpecification: { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'], opens: '00:00', closes: '23:59' },
-  }
 
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(productSchema) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(localBizSchema) }} />
 
       <style>{`
         .ab{--ink:#0f172a;--ink2:#475569;--mut:#64748b;--line:#e6e8f0;
@@ -355,7 +344,7 @@ export default function IPTVDivoPage() {
             <span className="eyebrow">Les avantages</span>
             <h2>Pourquoi l&apos;IPTV séduit autant les habitants de Divo</h2>
             <div className="ab-cards">
-              <div className="ab-card"><span className="ic">⚽</span><h3>Tout le sport en direct</h3><p>Ligue 1, Premier League, Liga, Champions League, et tous les matchs de les Grands Championnats en direct HD/4K.</p></div>
+              <div className="ab-card"><span className="ic">⚽</span><h3>Tout le sport en direct</h3><p>Ligue 1, Premier League, Liga, Champions League, et tous les matchs des Grands Championnats en direct HD/4K.</p></div>
               <div className="ab-card"><span className="ic">🇨🇮</span><h3>Toutes les chaînes ivoiriennes</h3><p>RTI 1, RTI 2, La 3, NCI, Life TV, A+ Ivoire en excellente qualité d&apos;image.</p></div>
               <div className="ab-card"><span className="ic">🎬</span><h3>VOD de 124 580 titres</h3><p>Accès illimité à une immense bibliothèque de films et séries récents mis à jour chaque semaine.</p></div>
               <div className="ab-card"><span className="ic">💰</span><h3>Économique & sans parabole</h3><p>Abonnement à partir de 2 950 FCFA/mois, sans frais d&apos;installation ni décodeur satellite obligatoire.</p></div>

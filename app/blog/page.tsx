@@ -7,7 +7,7 @@ import { getBreadcrumbSchema } from '@/lib/schema'
 import Image from 'next/image'
 
 export const metadata: Metadata = {
-  title: "Blog IPTV Côte d'Ivoire — Guides, Conseils et Actualités",
+  title: "Blog IPTV — Guides & Conseils CI",
   description: "Guides complets sur l'IPTV en Côte d'Ivoire. Installation, paiement Orange Money et Wave, Grands Championnats, comparatifs et actualités IPTV.",
   alternates: {
     canonical: 'https://iptvivoire.com/blog',

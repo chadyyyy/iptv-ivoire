@@ -186,7 +186,7 @@ export default function AbonnementCoteDivoirePage() {
               margin: '0 auto 1.5rem',
               lineHeight: 1.7,
             }}>
-              Rejoignez plus de <strong>5 400 Ivoiriens</strong> qui ont déjà remplacé leur décodeur classique. 
+              Rejoignez plus de <strong>3 420 Ivoiriens</strong> qui ont déjà remplacé leur décodeur classique. 
               Profitez de vos matchs et séries en 4K sans coupure. Compatible instantanément avec vos applications préférées : 
               <strong style={{ color: 'var(--color-text)' }}> Hot Player, SmartOne, IPTV Smarters Pro, ou TiviMate</strong> sur Smart TV, mobile et PC.
             </p>
@@ -297,6 +297,21 @@ export default function AbonnementCoteDivoirePage() {
                 </div>
               ))}
             </div>
+          </div>
+        </section>
+
+        {/* ─── FREE TRIAL CTA ─── */}
+        <section style={{ padding: '3rem 1.5rem', background: 'linear-gradient(135deg, #059669 0%, #10B981 100%)' }}>
+          <div className="container" style={{ maxWidth: '700px', textAlign: 'center' }}>
+            <h2 style={{ fontFamily: 'Outfit, sans-serif', fontWeight: 900, fontSize: 'clamp(1.4rem, 3.5vw, 2rem)', color: 'white', marginBottom: '0.5rem' }}>
+              🎁 Pas encore sûr ? Testez gratuitement !
+            </h2>
+            <p style={{ color: 'rgba(255,255,255,0.85)', fontSize: '1rem', marginBottom: '1.5rem' }}>
+              Essai gratuit 24h — accès complet à 22 840 chaînes HD/4K. Sans paiement, sans engagement.
+            </p>
+            <Link href="/essai-gratuit" style={{ display: 'inline-block', padding: '0.85rem 2.5rem', background: 'white', color: '#059669', fontWeight: 700, borderRadius: '14px', textDecoration: 'none', fontSize: '1.05rem' }}>
+              Demander mon essai gratuit →
+            </Link>
           </div>
         </section>
 

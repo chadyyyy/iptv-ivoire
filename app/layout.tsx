@@ -2,15 +2,16 @@ import type { Metadata } from 'next'
 import './globals.css'
 import { getOrganizationSchema, getLocalBusinessSchema, getWebSiteSchema } from '@/lib/schema'
 import WhatsAppButton from '@/components/WhatsAppButton'
+import SaleNotification from '@/components/SaleNotification'
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://iptvivoire.com'),
   title: {
-    default: "IPTV Côte d'Ivoire — +22 000 Chaînes HD/4K | Orange Money & Wave",
+    default: "IPTV Côte d'Ivoire — 22 840 Chaînes HD/4K | Orange Money & Wave",
     template: '%s | IPTV Ivoire',
   },
   description:
-    "Meilleur abonnement IPTV en Côte d'Ivoire. +22 000 chaînes HD/4K, VOD illimitée. Paiement Orange Money, Wave, MTN. Activation immédiate. Essai gratuit 24h.",
+    "Meilleur abonnement IPTV en Côte d'Ivoire. 22 840 chaînes HD/4K, VOD illimitée. Paiement Orange Money, Wave, MTN. Activation immédiate. Essai gratuit 24h.",
   keywords: [
     "IPTV Côte d'Ivoire",
     "abonnement IPTV Côte d'Ivoire",
@@ -43,8 +44,8 @@ export const metadata: Metadata = {
     locale: 'fr_CI',
     url: 'https://iptvivoire.com',
     siteName: 'IPTV Ivoire',
-    title: "IPTV Côte d'Ivoire — +22 000 Chaînes HD/4K | Orange Money & Wave",
-    description: '+22 000 chaînes HD/4K. Paiement Orange Money & Wave. Activation immédiate.',
+    title: "IPTV Côte d'Ivoire — 22 840 Chaînes HD/4K | Orange Money & Wave",
+    description: '22 840 chaînes HD/4K. Paiement Orange Money & Wave. Activation immédiate.',
     images: [
       {
         url: '/og/homepage.jpg',
@@ -56,8 +57,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: "IPTV Côte d'Ivoire — +22 000 Chaînes HD/4K",
-    description: '+22 000 chaînes HD/4K. Paiement Orange Money & Wave. Activation immédiate.',
+    title: "IPTV Côte d'Ivoire — 22 840 Chaînes HD/4K",
+    description: '22 840 chaînes HD/4K. Paiement Orange Money & Wave. Activation immédiate.',
     images: ['/og/homepage.jpg'],
   },
   alternates: {
@@ -103,6 +104,7 @@ export default function RootLayout({
       <body>
         {children}
         <WhatsAppButton />
+        <SaleNotification />
       </body>
     </html>
   )

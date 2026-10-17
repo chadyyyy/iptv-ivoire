@@ -7,7 +7,7 @@ import { WHATSAPP_URL } from '@/lib/seo'
 import { getFAQSchema, getBreadcrumbSchema } from '@/lib/schema'
 
 export const metadata: Metadata = {
-  title: "IPTV Abidjan Prix (2026) : Abonnement dès 5 900 FCFA",
+  title: "Prix IPTV Abidjan 2026 — dès 5 900 FCFA",
   description: "Quel est le prix de l'IPTV à Abidjan ? Découvrez nos tarifs d'abonnement : 2 mois (5 900 FCFA), 3 mois (7 900 FCFA). Meilleur fournisseur IPTV en CI (Wave).",
   keywords: ['prix iptv abidjan', 'iptv abidjan prix', 'abonnement iptv prix abidjan', 'tarif iptv abidjan', 'combien coute iptv abidjan', 'iptv pas cher abidjan', 'prix abonnement iptv cote d ivoire', 'iptv abidjan prix fcfa', 'meilleur prix iptv abidjan'],
   alternates: { canonical: 'https://iptvivoire.com/prix-iptv-abidjan' },

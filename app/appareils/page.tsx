@@ -2,11 +2,13 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
+import Breadcrumbs from '@/components/Breadcrumbs'
 import { WHATSAPP_URL } from '@/lib/seo'
 
 export const metadata: Metadata = {
   title: "Appareils IPTV : Smart TV, Android, iPhone",
   description: "Compatibilité IPTV : Smart TV Samsung/LG, Android TV Box, iPhone, iPad, Android, PC Windows/Mac. Un abonnement, 5 appareils simultanés.",
+  alternates: { canonical: 'https://iptvivoire.com/appareils' },
 }
 
 const devices = [
@@ -25,6 +27,7 @@ export default function AppareilsPage() {
       <main>
         <section className="section geo-pattern">
           <div className="container">
+            <Breadcrumbs items={[{ name: 'Accueil', href: '/' }, { name: 'Appareils', href: '/appareils' }]} />
             <div style={{ textAlign: 'center', marginBottom: '3rem' }}>
               <span className="section-label">Compatibilité</span>
               <h1 className="section-title" style={{ fontSize: 'clamp(1.75rem, 4.5vw, 3rem)' }}>

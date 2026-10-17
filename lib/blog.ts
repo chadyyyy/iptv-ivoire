@@ -40,7 +40,7 @@ export function getPostBySlug(slug: string): BlogPost | null {
     publishedAt: data.publishedAt ?? '',
     updatedAt: data.updatedAt ?? '',
     keywords: data.keywords ?? [],
-    image: data.image ?? '/og/default.jpg',
+    image: data.image ?? '/og/homepage.jpg',
     category: data.category ?? 'Guide',
     readingTime: data.readingTime ?? '5 min',
     noindex: data.noindex ?? false,
@@ -53,4 +53,30 @@ export function getAllPosts(): BlogPost[] {
     .map(slug => getPostBySlug(slug))
     .filter((p): p is BlogPost => p !== null)
     .sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime())
+}
+
+export function getRelatedPosts(currentSlug: string, limit = 3): BlogPost[] {
+  const current = getPostBySlug(currentSlug)
+  if (!current) return []
+
+  const all = getAllPosts().filter(p => p.slug !== currentSlug && !p.noindex)
+  const currentKeywords = new Set(current.keywords.map(k => k.toLowerCase()))
+
+  const scored = all.map(post => {
+    let score = 0
+    for (const kw of post.keywords) {
+      if (currentKeywords.has(kw.toLowerCase())) score += 2
+    }
+    if (post.category === current.category) score += 1
+    const slugWords = currentSlug.split('-')
+    const postWords = post.slug.split('-')
+    for (const w of postWords) {
+      if (w.length > 3 && slugWords.includes(w)) score += 0.5
+    }
+    return { post, score }
+  })
+
+  scored.sort((a, b) => b.score - a.score || new Date(b.post.publishedAt).getTime() - new Date(a.post.publishedAt).getTime())
+
+  return scored.slice(0, limit).map(s => s.post)
 }

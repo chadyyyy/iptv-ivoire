@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     title: "Panel Revendeur IPTV Afrique 2026 — Marges jusqu'à 300%",
     description: "Lancez votre activité de revente IPTV en Côte d'Ivoire, Sénégal et Afrique de l'Ouest. Packs de crédits en gros, panel autonome, support 24/7.",
     url: 'https://iptvivoire.com/devenir-revendeur-iptv',
-    images: [{ url: 'https://iptvivoire.com/og/default.jpg', width: 1200, height: 630, alt: "Panel Revendeur IPTV Afrique" }],
+    images: [{ url: 'https://iptvivoire.com/og/homepage.jpg', width: 1200, height: 630, alt: "Panel Revendeur IPTV Afrique" }],
   },
 }
 

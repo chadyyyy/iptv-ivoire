@@ -2,10 +2,13 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
+import Breadcrumbs from '@/components/Breadcrumbs'
+import { getSoftwareAppSchema } from '@/lib/schema'
 
 export const metadata: Metadata = {
   title: "Installation IPTV : Smart TV, Android, PC",
   description: "Guides d'installation IPTV pour Smart TV Samsung/LG, Android TV Box, iPhone, Android, PC et Amazon Fire TV en Côte d'Ivoire.",
+  alternates: { canonical: 'https://iptvivoire.com/installation' },
 }
 
 const devices = [
@@ -16,12 +19,22 @@ const devices = [
   { slug: 'iptv-smarters-pro', emoji: '▶️', name: 'IPTV Smarters Pro', desc: "Meilleur lecteur IPTV universel", time: '5 min' },
 ]
 
+const appSchemas = [
+  getSoftwareAppSchema({ name: 'IPTV Smarters Pro', os: 'Android, iOS, Windows, Smart TV', url: 'https://iptvivoire.com/installation/iptv-smarters-pro' }),
+  getSoftwareAppSchema({ name: 'Hot Player', os: 'Smart TV (Samsung, LG)', url: 'https://iptvivoire.com/blog/comment-installer-hot-player-iptv' }),
+  getSoftwareAppSchema({ name: 'WESOPRO IPTV PRO', os: 'Android, Smart TV, iOS', url: 'https://iptvivoire.com/blog/comment-installer-wesopro-iptv-pro' }),
+]
+
 export default function InstallationPage() {
   return (
     <>
+      {appSchemas.map((s, i) => (
+        <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(s) }} />
+      ))}
       <Header />
       <main>
         <section className="section geo-pattern">
+          <Breadcrumbs items={[{ name: 'Accueil', href: '/' }, { name: 'Installation', href: '/installation' }]} />
           <div className="container">
             <div style={{ textAlign: 'center', marginBottom: '3rem' }}>
               <span className="section-label">Installation</span>

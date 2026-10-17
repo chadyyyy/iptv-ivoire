@@ -4,15 +4,27 @@ import Image from 'next/image'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import { WHATSAPP_URL } from '@/lib/seo'
-import { getFAQSchema, getProductSchema, getHowToSchema, getBreadcrumbSchema } from '@/lib/schema'
+import { getFAQSchema, getProductSchema, getBreadcrumbSchema, getServiceSchema, getSpeakableSchema } from '@/lib/schema'
 import { Trophy, Star, MessageCircle, Tv, Film, Smartphone, Monitor, ShieldCheck, Play, Globe, Gamepad2, Laptop, HardDrive, Target, CreditCard, PlayCircle, Zap } from 'lucide-react'
 
 export const metadata: Metadata = {
-  title: "IPTV Abidjan & Côte d'Ivoire — 22 840 Chaînes 4K dès 5 900 FCFA",
-  description: "Prix abonnement IPTV à Abidjan et en Côte d'Ivoire : dès 5 900 FCFA. 22 840 chaînes HD/4K. Fournisseur IPTV #1 avec paiement sécurisé Wave & Orange Money.",
-  keywords: ['iptv abidjan', 'iptv cote d ivoire', 'abonnement iptv abidjan', 'fournisseur iptv abidjan', 'télé ip', 'iptv prix abidjan', 'box iptv abidjan', 'abonnement iptv fcfa', 'wave iptv', 'orange money iptv'],
+  title: "IPTV Côte d'Ivoire — 22 840 Chaînes 4K dès 5 900 FCFA",
+  description: "Abonnement IPTV en Côte d'Ivoire dès 5 900 FCFA. 22 840 chaînes HD/4K, VOD illimitée. Fournisseur IPTV #1 avec paiement sécurisé Wave & Orange Money.",
+  keywords: ['iptv cote d ivoire', 'iptv côte d ivoire', 'abonnement iptv cote d ivoire', 'fournisseur iptv côte d ivoire', 'télé ip', 'abonnement iptv fcfa', 'wave iptv', 'orange money iptv', 'iptv afrique de l ouest'],
   alternates: {
     canonical: 'https://iptvivoire.com',
+  },
+  openGraph: {
+    title: "IPTV Côte d'Ivoire — 22 840 Chaînes 4K dès 5 900 FCFA",
+    description: "Abonnement IPTV en Côte d'Ivoire dès 5 900 FCFA. 22 840 chaînes HD/4K, VOD illimitée. Paiement Wave & Orange Money. Activation en 5 min.",
+    url: 'https://iptvivoire.com',
+    images: [{ url: '/og/homepage.jpg', width: 1200, height: 630, alt: "IPTV Côte d'Ivoire — 22 840 chaînes 4K" }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: "IPTV Côte d'Ivoire — 22 840 Chaînes 4K dès 5 900 FCFA",
+    description: "Abonnement IPTV en Côte d'Ivoire dès 5 900 FCFA. 22 840 chaînes HD/4K, VOD illimitée. Paiement Wave & Orange Money.",
+    images: ['/og/homepage.jpg'],
   },
 }
 
@@ -27,7 +39,7 @@ const faqs = [
   },
   {
     question: "Quel est le meilleur abonnement IPTV à Abidjan ?",
-    answer: "Notre offre 3 mois à 7 900 FCFA (soit 2 633 FCFA/mois) est la plus populaire à Abidjan. Elle inclut +22 000 chaînes HD/4K, la VOD illimitée et un support WhatsApp 24/7.",
+    answer: "Notre offre 3 mois à 7 900 FCFA (soit 2 633 FCFA/mois) est la plus populaire à Abidjan. Elle inclut 22 840 chaînes HD/4K, la VOD illimitée et un support WhatsApp 24/7.",
   },
   {
     question: "Quels sont les événements sportifs disponibles sur IPTV ?",
@@ -130,7 +142,7 @@ const devices = [
 
 export default function HomePage() {
   const faqSchema = getFAQSchema(faqs)
-  const howToSchema = getHowToSchema()
+  const serviceSchema = getServiceSchema()
   const breadcrumbSchema = getBreadcrumbSchema([
     { name: 'Accueil', url: 'https://iptvivoire.com' },
   ])
@@ -139,12 +151,13 @@ export default function HomePage() {
     price: p.schemaPrice,
     description: `${p.name} — ${p.promoPrice} FCFA (au lieu de ${p.originalPrice} FCFA) — 22 840 chaînes HD/4K en Côte d'Ivoire`,
   }))
+  const speakableSchema = getSpeakableSchema('https://iptvivoire.com', ['.entity-summary', '.faq-answer'])
 
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(howToSchema) }} />
-
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(speakableSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
       {productSchemas.map((s, i) => (
         <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(s) }} />
@@ -185,7 +198,7 @@ export default function HomePage() {
               marginBottom: '1.25rem',
               lineHeight: 1.15,
             }}>
-              IPTV Abidjan &amp; Côte d&apos;Ivoire<br />
+              IPTV Côte d&apos;Ivoire<br />
               <span className="gradient-text">22 840 Chaînes en 4K</span>{' '}
               dès{' '}
               <span style={{ color: '#F97316' }}>5 900 FCFA</span>
@@ -198,7 +211,7 @@ export default function HomePage() {
               margin: '0 auto 2rem',
               lineHeight: 1.7,
             }}>
-              IPTV #1 à Abidjan et en Côte d&apos;Ivoire. Regardez la télé sur Smart TV, Android, iPhone et PC.<br />
+              IPTV #1 en Côte d&apos;Ivoire. Regardez la télé sur Smart TV, Android, iPhone et PC.<br />
               Paiement sécurisé <strong style={{ color: '#25D366' }}>Wave</strong> &amp; <strong style={{ color: '#F97316' }}>Orange Money</strong>. Activation immédiate.
             </p>
 
@@ -267,6 +280,18 @@ export default function HomePage() {
           </div>
         </section>
 
+        {/* ─── ENTITY SUMMARY (AI citability) ─── */}
+        <section style={{ padding: '2rem 1.5rem 0' }}>
+          <div className="container" style={{ maxWidth: '760px', margin: '0 auto' }}>
+            <p className="entity-summary" style={{
+              color: '#9CA3AF', fontSize: '0.92rem', lineHeight: 1.8,
+              textAlign: 'center', fontFamily: 'Outfit, sans-serif',
+            }}>
+              IPTV Ivoire est un fournisseur de télévision par internet (IPTV) basé à Abidjan, en Côte d&apos;Ivoire. Le service propose 22 840 chaînes de télévision en direct en qualité HD et 4K, ainsi qu&apos;un catalogue de 124 580 films et séries à la demande. Les abonnements débutent à 5 900 FCFA pour deux mois, avec paiement par Orange Money, Wave, MTN MoMo et Moov Money. Le service dessert la Côte d&apos;Ivoire, le Sénégal, le Mali et le Burkina Faso.
+            </p>
+          </div>
+        </section>
+
         {/* ─── TICKER ─── */}
         <section style={{ background: 'rgba(249,115,22,0.08)', borderTop: '1px solid rgba(249,115,22,0.15)', borderBottom: '1px solid rgba(249,115,22,0.15)', padding: '0.85rem 0', overflow: 'hidden' }}>
           <div className="ticker-track">
@@ -304,7 +329,7 @@ export default function HomePage() {
               <span style={{ color: 'rgba(249,115,22,0.8)', fontFamily: 'Outfit, sans-serif', fontWeight: 700, fontSize: '0.8rem', letterSpacing: '0.15em', textTransform: 'uppercase' }}>📺 Nos Abonnements IPTV</span>
             </div>
             <div style={{ textAlign: 'center', marginBottom: '2.5rem' }}>
-              <h2 style={{ fontFamily: 'Outfit, sans-serif', fontWeight: 900, fontSize: 'clamp(1.6rem, 4vw, 2.5rem)', color: '#FFFFFF', marginBottom: '0.5rem' }}>Choisissez votre forfait IPTV</h2>
+              <h2 style={{ fontFamily: 'Outfit, sans-serif', fontWeight: 900, fontSize: 'clamp(1.6rem, 4vw, 2.5rem)', color: '#FFFFFF', marginBottom: '0.5rem' }}>Combien coûte un abonnement IPTV en Côte d&apos;Ivoire ?</h2>
               <p style={{ color: 'rgba(255,255,255,0.45)', fontFamily: 'Outfit, sans-serif', fontSize: '0.95rem' }}>Prix en FCFA · Paiement mobile money · Activation en 5 minutes</p>
             </div>
 
@@ -383,7 +408,7 @@ export default function HomePage() {
               <span className="section-label">Guide d&apos;Installation</span>
               <h2 className="section-title">Comment ça marche en 3 étapes ?</h2>
               <p className="section-subtitle" style={{ margin: '0 auto 3rem' }}>
-                L&apos;installation de votre IPTV à Abidjan ne prend que 5 minutes.
+                L&apos;installation de votre IPTV ne prend que 5 minutes.
               </p>
             </div>
 
@@ -436,7 +461,7 @@ export default function HomePage() {
         <section className="section">
           <div className="container" style={{ textAlign: 'center' }}>
             <span className="section-label">Compatibilité</span>
-            <h2 className="section-title">Compatible avec tous vos appareils</h2>
+            <h2 className="section-title">Sur quels appareils fonctionne l&apos;IPTV ?</h2>
             <p className="section-subtitle" style={{ margin: '0 auto 2.5rem' }}>
               Un seul abonnement, jusqu&apos;à <strong style={{ color: '#F97316' }}>5 appareils simultanés</strong>
             </p>
@@ -473,7 +498,7 @@ export default function HomePage() {
           <div className="container">
             <div style={{ textAlign: 'center', marginBottom: '2.5rem' }}>
               <span className="section-label">Chaînes</span>
-              <h2 className="section-title">+22 000 chaînes pour tous les goûts</h2>
+              <h2 className="section-title">Quelles chaînes sont incluses dans un abonnement IPTV ?</h2>
               <p className="section-subtitle" style={{ margin: '0 auto' }}>
                 Des chaînes ivoiriennes aux chaînes internationales, tout est disponible en HD et 4K.
               </p>
@@ -526,7 +551,7 @@ export default function HomePage() {
               {[
                 { step: '01', icon: <Target size={28} color="#F97316" />, title: 'Choisissez votre forfait CDM', desc: 'Offre 2 mois à 5 900 FCFA, 3 mois à 7 900 FCFA, ou annuel à 24 900 FCFA. Tous les matchs inclus !' },
                 { step: '02', icon: <CreditCard size={28} color="#F97316" />, title: 'Payez par mobile money', desc: 'Orange Money, Wave ou MTN MoMo en 2 minutes depuis votre téléphone.' },
-                { step: '03', icon: <Play size={28} color="#F97316" />, title: 'Regardez immédiatement', desc: "Codes d'accès reçus sur WhatsApp dans les 5 minutes. Profitez de +22 000 chaînes !" },
+                { step: '03', icon: <Play size={28} color="#F97316" />, title: 'Regardez immédiatement', desc: "Codes d'accès reçus sur WhatsApp dans les 5 minutes. Profitez de 22 840 chaînes !" },
               ].map(step => (
                 <div key={step.step} style={{ textAlign: 'center', padding: '1.5rem' }}>
                   <div style={{
@@ -618,8 +643,14 @@ export default function HomePage() {
             </div>
 
             <div style={{ maxWidth: '760px', margin: '0 auto', display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-              {faqs.map((faq, i) => (
-                <details key={i} className="faq-item">
+              {faqs.slice(0, 3).map((faq, i) => (
+                <div key={i} className="card" style={{ padding: '1.25rem 1.5rem' }}>
+                  <h3 style={{ fontFamily: 'Outfit, sans-serif', fontWeight: 800, color: 'var(--color-text)', fontSize: '1rem', marginBottom: '0.6rem' }}>{faq.question}</h3>
+                  <div className="faq-answer" style={{ color: '#9CA3AF', fontSize: '0.9rem', lineHeight: 1.7 }}>{faq.answer}</div>
+                </div>
+              ))}
+              {faqs.slice(3).map((faq, i) => (
+                <details key={i + 3} className="faq-item">
                   <summary>{faq.question}</summary>
                   <div className="faq-answer">{faq.answer}</div>
                 </details>
@@ -695,7 +726,12 @@ export default function HomePage() {
             <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" id="final-cta" className="btn-whatsapp pulse-glow" style={{ fontSize: '1.15rem', padding: '1.1rem 2.5rem' }}>
               Activer via WhatsApp
             </a>
-            <div style={{ marginTop: '1.25rem', color: '#6B7280', fontSize: '0.85rem' }}>
+            <div style={{ marginTop: '1rem' }}>
+              <Link href="/essai-gratuit" style={{ color: '#F97316', fontWeight: 600, fontSize: '0.95rem' }}>
+                🎁 Ou demandez un essai gratuit 24h →
+              </Link>
+            </div>
+            <div style={{ marginTop: '0.75rem', color: '#6B7280', fontSize: '0.85rem' }}>
               Orange Money · Wave · MTN MoMo · Moov Money
             </div>
           </div>

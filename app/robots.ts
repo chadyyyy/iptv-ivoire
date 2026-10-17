@@ -9,7 +9,7 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ['/api/', '/_next/'],
       },
       {
-        userAgent: ['GPTBot', 'ChatGPT-User', 'Google-Extended', 'Anthropic-ai', 'Claude-Web', 'PerplexityBot'],
+        userAgent: ['GPTBot', 'ChatGPT-User', 'OAI-SearchBot', 'Anthropic-ai', 'Claude-Web', 'ClaudeBot', 'PerplexityBot', 'Google-Extended'],
         allow: '/',
       }
     ],
