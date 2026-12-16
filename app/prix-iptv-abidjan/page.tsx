@@ -48,17 +48,6 @@ export default function PrixIPTVAbidjanPage() {
     description: "Abonnement IPTV premium à Abidjan — 22 840 chaînes HD/4K, 124 580 films VOD, paiement Wave & Orange Money, activation en 5 minutes.",
     image: 'https://iptvivoire.com/cities/abidjan.jpg',
     brand: { '@type': 'Brand', name: 'IPTV Ivoire' },
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: '4.9',
-      reviewCount: '3420',
-      bestRating: '5',
-      worstRating: '1',
-    },
-    review: [
-      { '@type': 'Review', reviewRating: { '@type': 'Rating', ratingValue: '5', bestRating: '5' }, author: { '@type': 'Person', name: 'Koné A.' }, reviewBody: "Paiement Orange Money en 2 min, codes reçus sur WhatsApp, tout installé en 10 min. Je regarde beIN Sports sans aucune coupure. Le meilleur prix à Abidjan." },
-      { '@type': 'Review', reviewRating: { '@type': 'Rating', ratingValue: '5', bestRating: '5' }, author: { '@type': 'Person', name: "N'Guessan F." }, reviewBody: "L'offre annuelle coûte moins cher qu'un seul mois de Canal+. RTI, TF1, beIN Sports, tout y est. Imbattable." },
-    ],
     offers: [
       { '@type': 'Offer', name: '2 mois', price: '5900', priceCurrency: 'XOF', availability: 'https://schema.org/InStock', url: 'https://iptvivoire.com/prix-iptv-abidjan', priceValidUntil: '2026-12-31', seller: { '@type': 'Organization', name: 'IPTV Ivoire' } },
       { '@type': 'Offer', name: '3 mois', price: '7900', priceCurrency: 'XOF', availability: 'https://schema.org/InStock', url: 'https://iptvivoire.com/prix-iptv-abidjan', priceValidUntil: '2026-12-31', seller: { '@type': 'Organization', name: 'IPTV Ivoire' } },
@@ -66,23 +55,12 @@ export default function PrixIPTVAbidjanPage() {
     ],
   }
 
-  const localBizSchema = {
-    '@context': 'https://schema.org', '@type': 'LocalBusiness',
-    name: 'IPTV Ivoire — Abidjan', url: 'https://iptvivoire.com/prix-iptv-abidjan',
-    image: 'https://iptvivoire.com/cities/abidjan.jpg',
-    priceRange: '5900-24900 FCFA', currenciesAccepted: 'XOF',
-    paymentAccepted: 'Wave, Orange Money, MTN MoMo, Moov Money',
-    areaServed: { '@type': 'City', name: 'Abidjan', containedInPlace: { '@type': 'Country', name: "Côte d'Ivoire" } },
-    address: { '@type': 'PostalAddress', addressCountry: 'CI', addressLocality: 'Abidjan' },
-    openingHoursSpecification: { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'], opens: '00:00', closes: '23:59' },
-  }
 
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(productOffersSchema) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(localBizSchema) }} />
 
       <style>{`
         .px{--ink:#0f172a;--ink2:#475569;--mut:#64748b;--line:#e6e8f0;

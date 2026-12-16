@@ -143,13 +143,6 @@ export function getServiceSchema() {
       url: 'https://iptvivoire.com',
     },
     serviceType: 'Télévision par Internet (IPTV)',
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: '4.9',
-      reviewCount: '3420',
-      bestRating: '5',
-      worstRating: '1',
-    },
     areaServed: [
       { '@type': 'Country', name: "Côte d'Ivoire" },
       { '@type': 'Country', name: 'Sénégal' },

@@ -4,7 +4,7 @@ import Image from 'next/image'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import { WHATSAPP_URL } from '@/lib/seo'
-import { getFAQSchema, getProductSchema, getBreadcrumbSchema, getServiceSchema, getSpeakableSchema } from '@/lib/schema'
+import { getFAQSchema, getProductSchema, getBreadcrumbSchema, getServiceSchema } from '@/lib/schema'
 import { Trophy, Star, MessageCircle, Tv, Film, Smartphone, Monitor, ShieldCheck, Play, Globe, Gamepad2, Laptop, HardDrive, Target, CreditCard, PlayCircle, Zap } from 'lucide-react'
 
 export const metadata: Metadata = {
@@ -151,13 +151,11 @@ export default function HomePage() {
     price: p.schemaPrice,
     description: `${p.name} — ${p.promoPrice} FCFA (au lieu de ${p.originalPrice} FCFA) — 22 840 chaînes HD/4K en Côte d'Ivoire`,
   }))
-  const speakableSchema = getSpeakableSchema('https://iptvivoire.com', ['.entity-summary', '.faq-answer'])
 
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(speakableSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
       {productSchemas.map((s, i) => (
         <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(s) }} />

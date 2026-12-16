@@ -132,6 +132,7 @@ export default async function BlogPostPage({ params }: Props) {
                 <MDXRemote 
                   source={post.content} 
                   options={{ mdxOptions: { remarkPlugins: [remarkGfm] } }}
+                  components={{ h1: (props) => <h2 {...props} /> }}
                 />
               </div>
 

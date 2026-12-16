@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import './globals.css'
-import { getOrganizationSchema, getLocalBusinessSchema, getWebSiteSchema } from '@/lib/schema'
+import { getOrganizationSchema, getWebSiteSchema } from '@/lib/schema'
 import WhatsAppButton from '@/components/WhatsAppButton'
 import SaleNotification from '@/components/SaleNotification'
 
@@ -80,7 +80,6 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   const orgSchema = getOrganizationSchema()
-  const bizSchema = getLocalBusinessSchema()
   const websiteSchema = getWebSiteSchema()
 
   return (
@@ -91,10 +90,6 @@ export default function RootLayout({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(orgSchema) }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(bizSchema) }}
         />
         <script
           type="application/ld+json"
