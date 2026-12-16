@@ -1,7 +1,7 @@
 export const AUTHOR = {
   name: 'Kouadio Amani',
-  role: 'Rédacteur Tech & Télécoms',
-  bio: "Journaliste spécialisé dans les télécommunications et les médias numériques en Afrique de l'Ouest. Basé à Abidjan, il couvre l'IPTV, la fibre optique et les solutions de streaming depuis 2019.",
+  role: 'Rédacteur freelance — Guides IPTV & Streaming',
+  bio: "Rédacteur freelance, spécialiste des guides IPTV et streaming. Il rédige les guides d'installation, les comparatifs et les tutoriels du blog IPTV Ivoire.",
   initials: 'KA',
   url: 'https://iptvivoire.com/a-propos',
   sameAs: [] as string[],

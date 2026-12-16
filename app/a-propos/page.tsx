@@ -137,9 +137,9 @@ export default function AProposPage() {
               <div style={{ width: 64, height: 64, minWidth: 64, background: 'linear-gradient(135deg, #F97316, #EA580C)', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'Outfit, sans-serif', fontWeight: 800, color: 'white', fontSize: '1.2rem' }}>KA</div>
               <div>
                 <div style={{ fontFamily: 'Outfit, sans-serif', fontWeight: 800, color: 'var(--color-text)', fontSize: '1.15rem', marginBottom: '0.2rem' }}>Kouadio Amani</div>
-                <div style={{ color: '#F97316', fontSize: '0.85rem', fontFamily: 'Outfit, sans-serif', fontWeight: 600, marginBottom: '0.6rem' }}>Rédacteur Tech &amp; Télécoms</div>
+                <div style={{ color: '#F97316', fontSize: '0.85rem', fontFamily: 'Outfit, sans-serif', fontWeight: 600, marginBottom: '0.6rem' }}>Rédacteur freelance — Guides IPTV &amp; Streaming</div>
                 <p style={{ color: '#9CA3AF', fontSize: '0.9rem', lineHeight: 1.8, margin: 0 }}>
-                  Journaliste spécialisé dans les télécommunications et les médias numériques en Afrique de l&apos;Ouest. Basé à Abidjan, Kouadio couvre l&apos;IPTV, la fibre optique et les solutions de streaming depuis 2019. Il rédige les guides, comparatifs et analyses techniques du blog IPTV Ivoire.
+                  Rédacteur freelance, spécialiste des guides IPTV et streaming. Kouadio rédige les guides d&apos;installation, les comparatifs et les tutoriels du blog IPTV Ivoire.
                 </p>
               </div>
             </div>

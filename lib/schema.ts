@@ -118,7 +118,7 @@ export function getArticleSchema(post: {
     author: {
       '@type': 'Person',
       name: 'Kouadio Amani',
-      jobTitle: 'Rédacteur Tech & Télécoms',
+      jobTitle: 'Rédacteur freelance — Guides IPTV & Streaming',
       url: 'https://iptvivoire.com/a-propos',
       worksFor: { '@type': 'Organization', name: 'IPTV Ivoire' },
     },
