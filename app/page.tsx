@@ -520,7 +520,7 @@ export default function HomePage() {
             </div>
 
             <div style={{ textAlign: 'center', marginTop: '2rem' }}>
-              <Link href="/blog/iptv-abidjan-guide-complet" className="btn-secondary" style={{ display: 'inline-flex' }}>
+              <Link href="/chaines" className="btn-secondary" style={{ display: 'inline-flex' }}>
                 Voir la liste complète des chaînes →
               </Link>
             </div>
@@ -682,8 +682,6 @@ export default function HomePage() {
             }}>
               {[
                 { name: 'Abidjan', href: '/iptv-abidjan' },
-                { name: 'Bouaké', href: '/iptv-bouake' },
-                { name: 'Yamoussoukro', href: '/iptv-yamoussoukro' },
               ].map(city => (
                 <Link key={city.name} href={city.href} style={{
                   display: 'inline-flex',

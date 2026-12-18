@@ -1,11 +1,6 @@
-import type { Metadata } from 'next'
-import { notFound } from 'next/navigation'
-import Header from '@/components/Header'
-import Footer from '@/components/Footer'
-import Breadcrumbs from '@/components/Breadcrumbs'
-import { WHATSAPP_URL } from '@/lib/seo'
+// Step-by-step device guides shown as sections on /installation.
 
-const deviceGuides: Record<string, {
+export const deviceGuides: Record<string, {
   name: string; emoji: string; description: string
   steps: { title: string; details: string }[]
 }> = {
@@ -75,77 +70,4 @@ const deviceGuides: Record<string, {
       { title: "Astuce buffering", details: "Si vous rencontrez des saccades, activez le cache dans les paramètres : Préférences → Buffer → 5000ms." },
     ],
   },
-}
-
-type Props = { params: Promise<{ device: string }> }
-
-export async function generateStaticParams() {
-  return Object.keys(deviceGuides).map(device => ({ device }))
-}
-
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { device } = await params
-  const guide = deviceGuides[device]
-  if (!guide) return {}
-  return {
-    title: `IPTV sur ${guide.name} — Guide CI`,
-    description: guide.description,
-    alternates: { canonical: `https://iptvivoire.com/installation/${device}` },
-  }
-}
-
-export default async function DeviceGuidePage({ params }: Props) {
-  const { device } = await params
-  const guide = deviceGuides[device]
-  if (!guide) notFound()
-
-  return (
-    <>
-      <Header />
-      <main>
-        <section className="section geo-pattern">
-          <div className="container" style={{ maxWidth: '760px' }}>
-            <Breadcrumbs items={[{ name: 'Accueil', href: '/' }, { name: 'Installation', href: '/installation' }, { name: guide.name, href: `/installation/${device}` }]} />
-            <div style={{ marginBottom: '2rem' }}>
-              <span className="section-label">Guide Installation</span>
-              <div style={{ fontSize: '3rem', margin: '1rem 0 0.5rem' }}>{guide.emoji}</div>
-              <h1 className="section-title" style={{ fontSize: 'clamp(1.6rem, 4vw, 2.5rem)' }}>
-                IPTV sur <span className="gradient-text">{guide.name}</span>
-              </h1>
-              <p className="section-subtitle">{guide.description}</p>
-            </div>
-
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-              {guide.steps.map((step, i) => (
-                <div key={i} className="card" style={{ display: 'flex', gap: '1.25rem', alignItems: 'flex-start' }}>
-                  <div style={{
-                    width: 44, height: 44, flexShrink: 0,
-                    background: 'linear-gradient(135deg, rgba(249,115,22,0.2), rgba(249,115,22,0.05))',
-                    border: '2px solid rgba(249,115,22,0.3)',
-                    borderRadius: '50%',
-                    display: 'flex', alignItems: 'center', justifyContent: 'center',
-                    fontFamily: 'Outfit, sans-serif', fontWeight: 900, color: '#F97316', fontSize: '1rem',
-                  }}>{i+1}</div>
-                  <div>
-                    <h2 style={{ fontFamily: 'Outfit, sans-serif', fontWeight: 700, color: 'var(--color-text)', fontSize: '1rem', marginBottom: '0.4rem' }}>{step.title}</h2>
-                    <p style={{ color: '#9CA3AF', fontSize: '0.9rem', lineHeight: 1.7 }}>{step.details}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            <div className="card" style={{ marginTop: '2rem', textAlign: 'center', background: 'rgba(249,115,22,0.05)', border: '1px solid rgba(249,115,22,0.2)' }}>
-              <p style={{ color: '#9CA3AF', marginBottom: '1rem', fontSize: '0.95rem' }}>
-                Besoin d&apos;aide pour l&apos;installation ? Notre équipe est disponible 24h/24 sur WhatsApp.
-              </p>
-              <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" id={`install-${device}-cta`} className="btn-whatsapp">
-                📱 Aide sur WhatsApp
-              </a>
-            </div>
-          </div>
-        </section>
-      </main>
-      <Footer />
-    </>
-  )
 }

@@ -520,7 +520,7 @@ export default function IPTVAbidjanPage() {
             </div>
             <div style={{ textAlign: 'center', marginTop: '20px', padding: '16px', background: '#fff7ed', border: '1px solid #ffedd5', borderRadius: '12px' }}>
               <p style={{ margin: 0, fontSize: '.95rem', color: '#9a3412', fontWeight: 600 }}>
-                💡 Vous souhaitez comparer en détail tous nos tarifs ? <Link href="/prix-iptv-abidjan" style={{ color: '#ea580c', textDecoration: 'underline' }}>Consultez la grille tarifaire complète des Prix IPTV à Abidjan</Link>.
+                💡 Vous souhaitez comparer en détail tous nos tarifs ? <Link href="/abonnement-iptv-cote-divoire" style={{ color: '#ea580c', textDecoration: 'underline' }}>Consultez la grille tarifaire complète des Prix IPTV à Abidjan</Link>.
               </p>
             </div>
 
@@ -551,17 +551,17 @@ export default function IPTVAbidjanPage() {
           {/* ── 16. OTHER CITIES ── */}
           <section>
             <h2 style={{ fontSize: '1.5rem', marginBottom: '0.5rem' }}>IPTV disponible dans toute la Côte d&apos;Ivoire</h2>
-            <p style={{ color: '#6B7280' }}>Notre service couvre toutes les villes du pays — cliquez sur votre ville :</p>
+            <p style={{ color: '#6B7280' }}>Notre service fonctionne dans toutes les villes du pays, partout où vous avez internet :</p>
             <div className="ab-cities">
               {[
-                { name: 'IPTV Bouaké', href: '/iptv-bouake' },
-                { name: 'IPTV Yamoussoukro', href: '/iptv-yamoussoukro' },
-                { name: 'IPTV San Pedro', href: '/iptv-san-pedro' },
-                { name: 'IPTV Korhogo', href: '/iptv-korhogo' },
-                { name: 'IPTV Daloa', href: '/iptv-daloa' },
-                { name: 'IPTV Man', href: '/iptv-man' },
-                { name: 'IPTV Gagnoa', href: '/iptv-gagnoa' },
-              ].map(c => <Link key={c.name} href={c.href} className="ab-city-link">📍 {c.name}</Link>)}
+                { name: 'IPTV Bouaké' },
+                { name: 'IPTV Yamoussoukro' },
+                { name: 'IPTV San Pedro' },
+                { name: 'IPTV Korhogo' },
+                { name: 'IPTV Daloa' },
+                { name: 'IPTV Man' },
+                { name: 'IPTV Gagnoa' },
+              ].map(c => <span key={c.name} className="ab-city-link">📍 {c.name}</span>)}
             </div>
           </section>
 
@@ -583,7 +583,7 @@ export default function IPTVAbidjanPage() {
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '1rem' }}>
               <div className="card" style={{ padding: '1.25rem' }}>
                 <h3 style={{ fontSize: '1.05rem', fontFamily: 'Outfit, sans-serif', fontWeight: 700, color: '#1e293b', marginBottom: '0.5rem' }}>💰 IPTV Abidjan prix</h3>
-                <p style={{ fontSize: '.9rem', color: '#6B7280', margin: 0 }}>Les abonnements IPTV à Abidjan démarrent à <strong>5 900 FCFA pour 2 mois</strong> (2 950 FCFA/mois). L&apos;offre 3 mois à 7 900 FCFA est la plus populaire. <Link href="/prix-iptv-abidjan" style={{ color: '#F97316' }}>Voir tous les tarifs IPTV →</Link></p>
+                <p style={{ fontSize: '.9rem', color: '#6B7280', margin: 0 }}>Les abonnements IPTV à Abidjan démarrent à <strong>5 900 FCFA pour 2 mois</strong> (2 950 FCFA/mois). L&apos;offre 3 mois à 7 900 FCFA est la plus populaire. <Link href="/abonnement-iptv-cote-divoire" style={{ color: '#F97316' }}>Voir tous les tarifs IPTV →</Link></p>
               </div>
               <div className="card" style={{ padding: '1.25rem' }}>
                 <h3 style={{ fontSize: '1.05rem', fontFamily: 'Outfit, sans-serif', fontWeight: 700, color: '#1e293b', marginBottom: '0.5rem' }}>🏢 Fournisseur IPTV Abidjan</h3>
@@ -603,7 +603,7 @@ export default function IPTVAbidjanPage() {
               </div>
               <div className="card" style={{ padding: '1.25rem' }}>
                 <h3 style={{ fontSize: '1.05rem', fontFamily: 'Outfit, sans-serif', fontWeight: 700, color: '#1e293b', marginBottom: '0.5rem' }}>📅 Abonnement IPTV 12 mois CI</h3>
-                <p style={{ fontSize: '.9rem', color: '#6B7280', margin: 0 }}>L&apos;offre annuelle à <strong>24 900 FCFA (13 mois)</strong> est le meilleur rapport qualité-prix en Côte d&apos;Ivoire : seulement 1 915 FCFA/mois avec un mois offert. <Link href="/prix-iptv-abidjan" style={{ color: '#F97316' }}>Comparer les offres →</Link></p>
+                <p style={{ fontSize: '.9rem', color: '#6B7280', margin: 0 }}>L&apos;offre annuelle à <strong>24 900 FCFA (13 mois)</strong> est le meilleur rapport qualité-prix en Côte d&apos;Ivoire : seulement 1 915 FCFA/mois avec un mois offert. <Link href="/abonnement-iptv-cote-divoire" style={{ color: '#F97316' }}>Comparer les offres →</Link></p>
               </div>
             </div>
           </section>

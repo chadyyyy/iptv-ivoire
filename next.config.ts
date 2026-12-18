@@ -1,4 +1,5 @@
 import type { NextConfig } from 'next'
+import { MERGE_REDIRECTS } from './lib/merged'
 
 const config: NextConfig = {
   images: {
@@ -17,15 +18,11 @@ const config: NextConfig = {
         permanent: true,
       },
       {
-        source: '/blog/iptv-cote-divoire-coupe-du-monde-2026-streaming',
-        destination: '/blog/cote-divoire-coupe-du-monde-2026-streaming',
-        permanent: true,
-      },
-      {
         source: '/revendeur',
         destination: '/devenir-revendeur-iptv',
         permanent: true,
       },
+      ...MERGE_REDIRECTS.map(r => ({ ...r, permanent: true })),
     ]
   },
   headers: async () => [

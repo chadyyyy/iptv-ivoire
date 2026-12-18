@@ -182,7 +182,7 @@ export default function EssaiGratuitPage() {
               </a>
             </div>
             <p style={{ color: '#6B7280', fontSize: '0.85rem' }}>
-              <Link href="/contact" style={{ color: '#F97316', fontWeight: 600 }}>Contact</Link> · <Link href="/faq" style={{ color: '#F97316', fontWeight: 600 }}>FAQ</Link> · <Link href="/installation/smart-tv" style={{ color: '#F97316', fontWeight: 600 }}>Guide installation</Link>
+              <Link href="/contact" style={{ color: '#F97316', fontWeight: 600 }}>Contact</Link> · <Link href="/faq" style={{ color: '#F97316', fontWeight: 600 }}>FAQ</Link> · <Link href="/installation#smart-tv" style={{ color: '#F97316', fontWeight: 600 }}>Guide installation</Link>
             </p>
           </div>
         </section>

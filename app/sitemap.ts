@@ -1,5 +1,6 @@
 import { MetadataRoute } from 'next'
 import { getPostBySlug } from '@/lib/blog'
+import { MERGED_BLOG_SLUGS } from '@/lib/merged'
 
 const blogSlugs = [
   'meilleur-abonnement-iptv-cote-divoire-2026',
@@ -29,8 +30,6 @@ const blogSlugs = [
   'abonnements-iptv-cote-divoire-5-options',
 ]
 
-const deviceSlugs = ['smart-tv', 'android', 'iphone', 'pc', 'iptv-smarters-pro']
-
 const citySlugs = ['iptv-abidjan']
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -48,14 +47,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/contact`, lastModified: siteUpdated, changeFrequency: 'monthly' as const, priority: 0.6 },
     { url: `${base}/installation`, lastModified: new Date('2026-09-01'), changeFrequency: 'monthly' as const, priority: 0.85 },
     { url: `${base}/appareils`, lastModified: new Date('2026-09-01'), changeFrequency: 'monthly' as const, priority: 0.75 },
-    { url: `${base}/prix-iptv-abidjan`, lastModified: siteUpdated, changeFrequency: 'weekly' as const, priority: 0.9 },
     { url: `${base}/blog`, lastModified: siteUpdated, changeFrequency: 'daily' as const, priority: 0.9 },
     { url: `${base}/a-propos`, lastModified: siteUpdated, changeFrequency: 'monthly' as const, priority: 0.6 },
     { url: `${base}/politique-de-confidentialite`, lastModified: siteUpdated, changeFrequency: 'yearly' as const, priority: 0.3 },
     { url: `${base}/conditions-generales`, lastModified: siteUpdated, changeFrequency: 'yearly' as const, priority: 0.3 },
   ]
 
-  const blogRoutes = blogSlugs.map(slug => {
+  const blogRoutes = blogSlugs.filter(slug => !MERGED_BLOG_SLUGS.has(slug)).map(slug => {
     const post = getPostBySlug(slug)
     return {
       url: `${base}/blog/${slug}`,
@@ -65,13 +63,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }
   })
 
-  const deviceRoutes = deviceSlugs.map(slug => ({
-    url: `${base}/installation/${slug}`,
-    lastModified: new Date('2026-09-01'),
-    changeFrequency: 'monthly' as const,
-    priority: 0.75,
-  }))
-
   const cityRoutes = citySlugs.map(slug => ({
     url: `${base}/${slug}`,
     lastModified: siteUpdated,
@@ -79,5 +70,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.85,
   }))
 
-  return [...staticRoutes, ...blogRoutes, ...deviceRoutes, ...cityRoutes]
+  return [...staticRoutes, ...blogRoutes, ...cityRoutes]
 }

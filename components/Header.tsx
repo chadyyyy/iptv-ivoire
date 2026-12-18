@@ -6,7 +6,7 @@ import { WHATSAPP_URL } from '@/lib/seo'
 
 const navLinks = [
   { href: '/abonnement-iptv-cote-divoire', label: 'Abonnements' },
-  { href: '/prix-iptv-abidjan', label: 'Tarifs' },
+  { href: '/abonnement-iptv-cote-divoire', label: 'Tarifs' },
   { href: '/chaines', label: 'Chaînes' },
   { href: '/installation', label: 'Installation' },
   { href: '/blog', label: 'Blog' },

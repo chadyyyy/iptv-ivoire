@@ -1,6 +1,7 @@
 import fs from 'fs'
 import path from 'path'
 import matter from 'gray-matter'
+import { MERGED_BLOG_SLUGS } from './merged'
 
 const BLOG_DIR = path.join(process.cwd(), 'content', 'blog')
 
@@ -51,7 +52,7 @@ export function getPostBySlug(slug: string): BlogPost | null {
 export function getAllPosts(): BlogPost[] {
   return getAllSlugs()
     .map(slug => getPostBySlug(slug))
-    .filter((p): p is BlogPost => p !== null)
+    .filter((p): p is BlogPost => p !== null && !MERGED_BLOG_SLUGS.has(p.slug))
     .sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime())
 }
 

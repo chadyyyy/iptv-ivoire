@@ -50,7 +50,7 @@ export default function AppareilsPage() {
                       </li>
                     ))}
                   </ul>
-                  <Link href={`/installation/${d.slug}`} style={{ display: 'block', marginTop: '1rem', color: '#F97316', textDecoration: 'none', fontFamily: 'Outfit, sans-serif', fontWeight: 700, fontSize: '0.82rem' }}>
+                  <Link href={`/installation#${d.slug}`} style={{ display: 'block', marginTop: '1rem', color: '#F97316', textDecoration: 'none', fontFamily: 'Outfit, sans-serif', fontWeight: 700, fontSize: '0.82rem' }}>
                     Guide d&apos;installation →
                   </Link>
                 </div>
