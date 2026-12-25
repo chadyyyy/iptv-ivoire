@@ -9,7 +9,7 @@ import { Trophy, Star, MessageCircle, Tv, Film, Smartphone, Monitor, ShieldCheck
 
 export const metadata: Metadata = {
   title: "IPTV Côte d'Ivoire — 22 840 Chaînes 4K dès 5 900 FCFA",
-  description: "Abonnement IPTV en Côte d'Ivoire dès 5 900 FCFA. 22 840 chaînes HD/4K, VOD illimitée. Fournisseur IPTV #1 avec paiement sécurisé Wave & Orange Money.",
+  description: "Abonnement IPTV en Côte d'Ivoire dès 5 900 FCFA. 22 840 chaînes HD/4K, VOD illimitée. Paiement sécurisé Wave & Orange Money, activation en 5 minutes.",
   keywords: ['iptv cote d ivoire', 'iptv côte d ivoire', 'abonnement iptv cote d ivoire', 'fournisseur iptv côte d ivoire', 'télé ip', 'abonnement iptv fcfa', 'wave iptv', 'orange money iptv', 'iptv afrique de l ouest'],
   alternates: {
     canonical: 'https://iptvivoire.com',
@@ -63,14 +63,6 @@ const faqs = [
   },
 ]
 
-const testimonials = [
-  { name: "Koné A.", city: "Abidjan", text: "J'ai pris l'offre 3 mois, paiement Wave en 2 min, codes reçus sur WhatsApp. Impeccable !", stars: 5 },
-  { name: "Diallo M.", city: "Bouaké", text: "Meilleur service IPTV en Côte d'Ivoire. Toutes les chaînes en HD, même RTI et Canal+. Je recommande !", stars: 5 },
-  { name: "Yao F.", city: "Yamoussoukro", text: "L'offre annuelle, ça coûte moins qu'un trimestre de Canal+. Qualité excellente !", stars: 5 },
-  { name: "Touré B.", city: "Abidjan (Cocody)", text: "Activation en 3 minutes via Orange Money. Service impeccable, support très réactif sur WhatsApp.", stars: 5 },
-  { name: "N'Dri C.", city: "Daloa", text: "Je regarde beIN Sports, toutes les chaînes françaises et les chaînes ivoiriennes sans aucun problème.", stars: 5 },
-  { name: "Bamba S.", city: "San-Pédro", text: "Parfait pour voir tous les grands matchs des Éléphants ! Qualité au top.", stars: 5 },
-]
 
 const plans = [
   {
@@ -185,7 +177,7 @@ export default function HomePage() {
             <div style={{ display: 'flex', justifyContent: 'center', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '1.5rem' }}>
               <span className="badge badge-primary">Sport en Direct 4K</span>
               <span className="badge badge-green">Activation immédiate</span>
-              <span className="badge badge-gold">4.9/5 — 3 420 clients</span>
+              <span className="badge badge-gold">Paiement Wave &amp; Orange Money</span>
             </div>
 
             <h1 style={{
@@ -209,7 +201,7 @@ export default function HomePage() {
               margin: '0 auto 2rem',
               lineHeight: 1.7,
             }}>
-              IPTV #1 en Côte d&apos;Ivoire. Regardez la télé sur Smart TV, Android, iPhone et PC.<br />
+              Abonnement IPTV en Côte d&apos;Ivoire. Regardez la télé sur Smart TV, Android, iPhone et PC.<br />
               Paiement sécurisé <strong style={{ color: '#25D366' }}>Wave</strong> &amp; <strong style={{ color: '#F97316' }}>Orange Money</strong>. Activation immédiate.
             </p>
 
@@ -266,7 +258,7 @@ export default function HomePage() {
               {[
                 { value: '22 840', label: 'Chaînes' },
                 { value: '124 580', label: 'Films VOD' },
-                { value: '3 420+', label: 'Clients CI' },
+                { value: '5 min', label: 'Activation' },
                 { value: '24/7', label: 'Support' },
               ].map(s => (
                 <div key={s.label} style={{ textAlign: 'center' }}>
@@ -294,10 +286,8 @@ export default function HomePage() {
         <section style={{ background: 'rgba(249,115,22,0.08)', borderTop: '1px solid rgba(249,115,22,0.15)', borderBottom: '1px solid rgba(249,115,22,0.15)', padding: '0.85rem 0', overflow: 'hidden' }}>
           <div className="ticker-track">
             {Array(4).fill([
-              'Plus de 3 420 clients satisfaits en Côte d\'Ivoire',
-              'Noté 4.9/5 sur WhatsApp',
-              'Uptime 99.9% garanti — 0 coupure',
-              'Technologie Anti-Freeze Stream-Stable™',
+              'Activation en 5 minutes sur WhatsApp',
+              'Essai gratuit avant de payer',
               'Serveurs haut débit dédiés à l\'Afrique de l\'Ouest',
               'Paiement sécurisé Wave & Orange Money',
               'Tous les championnats de football en direct',
@@ -375,7 +365,7 @@ export default function HomePage() {
                   </ul>
 
                   <a
-                    href={`${WHATSAPP_URL}&text=${encodeURIComponent(`Bonjour ! Je veux activer l'offre CDM "${plan.name}" à ${plan.promoPrice} FCFA. Merci !`)}`}
+                    href={`${WHATSAPP_URL}&text=${encodeURIComponent(`Bonjour ! Je veux activer l'offre "${plan.name}" à ${plan.promoPrice} FCFA. Merci !`)}`}
                     target="_blank" rel="noopener noreferrer"
                     id={`plan-cta-${plan.id}`}
                     style={{ display: 'block', textAlign: 'center', padding: '0.85rem 1rem', borderRadius: '10px', fontFamily: 'Outfit, sans-serif', fontWeight: 800, fontSize: '0.95rem', textDecoration: 'none', background: plan.featured ? 'linear-gradient(135deg, #F97316, #EA580C)' : 'rgba(255,255,255,0.07)', color: plan.featured ? '#FFFFFF' : 'rgba(255,255,255,0.85)', border: plan.featured ? 'none' : '1px solid rgba(255,255,255,0.15)', marginBottom: '0.75rem' }}>
@@ -547,7 +537,7 @@ export default function HomePage() {
               position: 'relative',
             }}>
               {[
-                { step: '01', icon: <Target size={28} color="#F97316" />, title: 'Choisissez votre forfait CDM', desc: 'Offre 2 mois à 5 900 FCFA, 3 mois à 7 900 FCFA, ou annuel à 24 900 FCFA. Tous les matchs inclus !' },
+                { step: '01', icon: <Target size={28} color="#F97316" />, title: 'Choisissez votre forfait', desc: 'Offre 2 mois à 5 900 FCFA, 3 mois à 7 900 FCFA, ou annuel à 24 900 FCFA.' },
                 { step: '02', icon: <CreditCard size={28} color="#F97316" />, title: 'Payez par mobile money', desc: 'Orange Money, Wave ou MTN MoMo en 2 minutes depuis votre téléphone.' },
                 { step: '03', icon: <Play size={28} color="#F97316" />, title: 'Regardez immédiatement', desc: "Codes d'accès reçus sur WhatsApp dans les 5 minutes. Profitez de 22 840 chaînes !" },
               ].map(step => (
@@ -577,54 +567,6 @@ export default function HomePage() {
               <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" id="how-it-works-cta" className="btn-primary">
                 📱 Commencer maintenant
               </a>
-            </div>
-          </div>
-        </section>
-
-        {/* ─── TESTIMONIALS ─── */}
-        <section className="section" style={{ background: 'var(--color-surface)', borderTop: '1px solid var(--color-border)', borderBottom: '1px solid var(--color-border)' }}>
-          <div className="container">
-            <div style={{ textAlign: 'center', marginBottom: '2.5rem' }}>
-              <span className="section-label">Avis clients</span>
-              <h2 className="section-title">Ce que disent nos clients</h2>
-              <div style={{ display: 'flex', justifyContent: 'center', gap: '4px', marginBottom: '0.5rem' }}>
-                {[1, 2, 3, 4, 5].map(i => <Star key={i} size={24} color="#F59E0B" fill="#F59E0B" />)}
-              </div>
-              <p style={{ color: '#6B7280', fontFamily: 'Outfit, sans-serif', fontWeight: 600 }}>4.9/5 basé sur 3 420 avis</p>
-            </div>
-
-            <div style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
-              gap: '1.25rem',
-            }}>
-              {testimonials.map((t, i) => (
-                <div key={i} className="card" style={{ padding: '1.5rem' }}>
-                  <div style={{ display: 'flex', gap: '2px', marginBottom: '0.75rem' }}>
-                    {Array.from({ length: t.stars }).map((_, idx) => (
-                      <Star key={idx} size={16} color="#F59E0B" fill="#F59E0B" />
-                    ))}
-                  </div>
-                  <p style={{ color: '#9CA3AF', fontSize: '0.9rem', lineHeight: 1.7, marginBottom: '1rem', fontStyle: 'italic' }}>
-                    &ldquo;{t.text}&rdquo;
-                  </p>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
-                    <div style={{
-                      width: 36, height: 36,
-                      background: 'linear-gradient(135deg, #F97316, #EA580C)',
-                      borderRadius: '50%',
-                      display: 'flex', alignItems: 'center', justifyContent: 'center',
-                      fontFamily: 'Outfit, sans-serif', fontWeight: 800, color: 'var(--color-text)', fontSize: '0.9rem',
-                    }}>
-                      {t.name[0]}
-                    </div>
-                    <div>
-                      <div style={{ fontFamily: 'Outfit, sans-serif', fontWeight: 700, color: 'var(--color-text)', fontSize: '0.85rem' }}>{t.name}</div>
-                      <div style={{ color: '#6B7280', fontSize: '0.75rem' }}>{t.city}</div>
-                    </div>
-                  </div>
-                </div>
-              ))}
             </div>
           </div>
         </section>

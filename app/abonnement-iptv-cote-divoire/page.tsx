@@ -81,7 +81,7 @@ const plans = [
 ]
 
 const features = [
-  { icon: <Tv size={26} color="#F97316" />, title: '22 840 chaînes en direct', desc: 'HD et 4K avec Stream-Stable™' },
+  { icon: <Tv size={26} color="#F97316" />, title: '22 840 chaînes en direct', desc: 'Qualité HD et 4K' },
   { icon: <Film size={26} color="#F97316" />, title: '124 580 films & séries', desc: 'Bibliothèque VOD mise à jour' },
   { icon: <PlayCircle size={26} color="#F97316" />, title: 'Chaînes ivoiriennes', desc: 'RTI 1, RTI 2, La 3, NCI...' },
   { icon: <Trophy size={26} color="#F97316" />, title: 'Sport en direct', desc: 'beIN Sports, Canal+ Sport...' },
@@ -176,7 +176,7 @@ export default function AbonnementCoteDivoirePage() {
               marginBottom: '1.25rem',
               lineHeight: 1.15,
             }}>
-              L&apos;Abonnement IPTV N°1 <span className="gradient-text">en Côte d&apos;Ivoire</span>
+              L&apos;Abonnement IPTV <span className="gradient-text">en Côte d&apos;Ivoire</span>
             </h1>
 
             <p style={{
@@ -186,14 +186,13 @@ export default function AbonnementCoteDivoirePage() {
               margin: '0 auto 1.5rem',
               lineHeight: 1.7,
             }}>
-              Rejoignez plus de <strong>3 420 Ivoiriens</strong> qui ont déjà remplacé leur décodeur classique. 
+              Remplacez votre décodeur classique par un abonnement IPTV. 
               Profitez de vos matchs et séries en 4K sans coupure. Compatible instantanément avec vos applications préférées : 
               <strong style={{ color: 'var(--color-text)' }}> Hot Player, SmartOne, IPTV Smarters Pro, ou TiviMate</strong> sur Smart TV, mobile et PC.
             </p>
 
             <div style={{ marginBottom: '2.5rem', display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '0.5rem' }}>
-              <span style={{ color: '#F59E0B', fontSize: '1.2rem' }}>★★★★★</span>
-              <span style={{ color: 'var(--color-text-muted)', fontSize: '0.95rem' }}>4.9/5 basé sur +3000 avis clients</span>
+              <span style={{ color: 'var(--color-text-muted)', fontSize: '0.95rem' }}>Paiement Wave &amp; Orange Money · Activation en 5 minutes</span>
             </div>
 
             <a href="#tarifs" className="btn-primary pulse-glow" style={{ fontSize: '1.1rem', padding: '1rem 2.5rem' }}>

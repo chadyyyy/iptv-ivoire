@@ -252,12 +252,12 @@ export default function IPTVAbidjanPage() {
           <section className="ab-hero">
             <div>
               <div className="ab-rating">
-                <span className="ab-stars">★★★★★</span> 4,9/5 — Service N°1 à Abidjan
+                🇨🇮 Abonnement IPTV à Abidjan
               </div>
               <h1>IPTV Abidjan : <span className="grad">22 840 Chaînes en 4K</span>, Sans Coupure et Sécurisé (2026)</h1>
               <p>Marre des services qui plantent en plein match ? Découvrez l&apos;<strong>IPTV Abidjan</strong> de référence : paiement sécurisé Wave & Orange Money, activation immédiate et support WhatsApp 24/7.</p>
               <div className="ab-chips">
-                <span className="ab-chip">⚡ Stream-Stable™ (Anti-Freeze)</span>
+                <span className="ab-chip">⚡ Activation en 5 min</span>
                 <span className="ab-chip">📺 4K UHD</span>
                 <span className="ab-chip">🟠 Orange Money</span>
                 <span className="ab-chip">💚 Wave</span>
@@ -279,7 +279,7 @@ export default function IPTVAbidjanPage() {
             <div className="ab-trust-grid">
               <div className="ab-trust-cell"><div className="ab-trust-ico">🟠</div><div><b>Wave & Orange Money</b><span>Paiement local sécurisé</span></div></div>
               <div className="ab-trust-cell"><div className="ab-trust-ico">⚡</div><div><b>Activation en 5 min</b><span>Codes reçus sur WhatsApp</span></div></div>
-              <div className="ab-trust-cell"><div className="ab-trust-ico">👥</div><div><b>3 420 clients CI</b><span>À Abidjan et partout en CI</span></div></div>
+              <div className="ab-trust-cell"><div className="ab-trust-ico">🎁</div><div><b>Essai gratuit</b><span>Testez avant de payer</span></div></div>
               <div className="ab-trust-cell"><div className="ab-trust-ico">💬</div><div><b>Support 24/7</b><span>En français sur WhatsApp</span></div></div>
             </div>
           </section>
@@ -288,8 +288,8 @@ export default function IPTVAbidjanPage() {
           <div className="ab-stats">
             <div className="ab-stat"><b>22 840</b><span>Chaînes TV en direct</span></div>
             <div className="ab-stat"><b>124 580</b><span>Films & séries VOD</span></div>
-            <div className="ab-stat"><b>99,98 %</b><span>Disponibilité serveur</span></div>
-            <div className="ab-stat"><b>4,9/5</b><span>Note de nos clients</span></div>
+            <div className="ab-stat"><b>5 min</b><span>Activation sur WhatsApp</span></div>
+            <div className="ab-stat"><b>dès 5 900</b><span>FCFA pour 2 mois</span></div>
           </div>
 
           {/* ── 4. TLDR ── */}
@@ -320,7 +320,6 @@ export default function IPTVAbidjanPage() {
                 <li><a href="#ab-compare">Comparatif : IPTV Ivoire vs autres</a></li>
                 <li><a href="#ab-install">Installation en 5 étapes</a></li>
                 <li><a href="#ab-appareils">Appareils compatibles</a></li>
-                <li><a href="#ab-avis">Avis de nos clients Abidjan</a></li>
                 <li><a href="#ab-tarifs">Tarifs en FCFA & paiement</a></li>
                 <li><a href="#ab-faq">Questions fréquentes</a></li>
               </ol>
@@ -403,7 +402,7 @@ export default function IPTVAbidjanPage() {
                   <li>Prix affichés clairement en FCFA, sans frais cachés.</li>
                   <li>Paiement officiel Wave & Orange Money, traçable.</li>
                   <li>Support WhatsApp 24/7 en français, numéro fixe.</li>
-                  <li>+3 420 clients servis et des centaines d&apos;avis positifs.</li>
+                  <li>Essai gratuit possible avant tout paiement.</li>
                   <li>Activation immédiate avec accompagnement à l&apos;installation.</li>
                 </ul>
               </div>
@@ -468,28 +467,6 @@ export default function IPTVAbidjanPage() {
             </div>
           </section>
 
-          {/* ── 13. TESTIMONIALS ── */}
-          <section id="ab-avis">
-            <span className="eyebrow">Avis clients</span>
-            <h2>Ce que disent nos clients à Abidjan</h2>
-            <div className="ab-revs">
-              {[
-                { init: 'K', name: 'Koné A.', loc: 'Cocody, Abidjan', stars: '★★★★★', text: "Paiement Orange Money en 2 min, codes reçus sur WhatsApp, tout installé en 10 min. Je regarde beIN Sports sans aucune coupure. Impeccable !" },
-                { init: 'T', name: 'Touré B.', loc: 'Plateau, Abidjan', stars: '★★★★★', text: "Service vraiment sérieux. J'avais eu une mauvaise expérience avec un arnaqueur avant. Ici c'est totalement différent — vrai support, vrai service." },
-                { init: 'N', name: "N'Guessan F.", loc: 'Yopougon, Abidjan', stars: '★★★★★', text: "L'offre annuelle coûte moins cher qu'un seul mois de Canal+. RTI, TF1, beIN Sports, tout y est. Je ne reviendrai pas en arrière !" },
-              ].map(r => (
-                <div key={r.name} className="ab-rev">
-                  <span className="ab-stars">{r.stars}</span>
-                  <p>&ldquo;{r.text}&rdquo;</p>
-                  <div className="ab-rev-who">
-                    <div className="ab-av">{r.init}</div>
-                    <div><b>{r.name}</b><span>{r.loc}</span></div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </section>
-
           {/* ── 14. PRICING ── */}
           <section id="ab-tarifs">
             <span className="eyebrow">Tarifs FCFA</span>
@@ -498,10 +475,10 @@ export default function IPTVAbidjanPage() {
             <div className="ab-pricing">
               {[
                 { name: '2 mois', sub: 'Grands Championnats', price: '5 900 FCFA', orig: '7 800 FCFA', promo: '-24% — Offre Découverte', feat: false,
-                  items: ['Tous les matchs CDM 2026', '22 840 chaînes HD/4K', 'RTI + beIN Sports + TF1', 'VOD 124 580 films', 'Activation en 5 min'],
+                  items: ['22 840 chaînes HD/4K', 'RTI + beIN Sports + TF1', 'VOD 124 580 films', 'Activation en 5 min'],
                   wa: `${WHATSAPP_URL}&text=Bonjour, je veux l'abonnement IPTV 2 mois (5900 FCFA) à Abidjan` },
                 { name: '3 mois', sub: 'Le plus populaire à Abidjan', price: '7 900 FCFA', orig: '11 700 FCFA', promo: '-32% — Le + choisi', feat: true,
-                  items: ['Tous les matchs CDM 2026', '22 840 chaînes HD/4K', 'RTI + beIN Sports + TF1', 'VOD 124 580 films', 'Support WhatsApp prioritaire', 'Activation en 5 min'],
+                  items: ['22 840 chaînes HD/4K', 'RTI + beIN Sports + TF1', 'VOD 124 580 films', 'Support WhatsApp prioritaire', 'Activation en 5 min'],
                   wa: `${WHATSAPP_URL}&text=Bonjour, je veux l'abonnement IPTV 3 mois (7900 FCFA) à Abidjan` },
                 { name: '12 mois + 1 offert', sub: 'Meilleur rapport qualité/prix', price: '24 900 FCFA', orig: '35 900 FCFA', promo: '-30% — 13 mois complets', feat: false,
                   items: ['13 mois complets', '22 840 chaînes HD/4K', 'VOD 124 580 films', 'Support VIP WhatsApp', 'Meilleur prix à l\'année'],
@@ -587,7 +564,7 @@ export default function IPTVAbidjanPage() {
               </div>
               <div className="card" style={{ padding: '1.25rem' }}>
                 <h3 style={{ fontSize: '1.05rem', fontFamily: 'Outfit, sans-serif', fontWeight: 700, color: '#1e293b', marginBottom: '0.5rem' }}>🏢 Fournisseur IPTV Abidjan</h3>
-                <p style={{ fontSize: '.9rem', color: '#6B7280', margin: 0 }}>IPTV Ivoire est le fournisseur IPTV de référence à Abidjan avec +3 420 clients satisfaits. Paiement sécurisé Wave &amp; Orange Money, activation en 5 minutes. <Link href="/abonnement-iptv-cote-divoire" style={{ color: '#F97316' }}>Découvrir nos offres →</Link></p>
+                <p style={{ fontSize: '.9rem', color: '#6B7280', margin: 0 }}>IPTV Ivoire est un fournisseur IPTV présent à Abidjan. Paiement sécurisé Wave &amp; Orange Money, activation en 5 minutes. <Link href="/abonnement-iptv-cote-divoire" style={{ color: '#F97316' }}>Découvrir nos offres →</Link></p>
               </div>
               <div className="card" style={{ padding: '1.25rem' }}>
                 <h3 style={{ fontSize: '1.05rem', fontFamily: 'Outfit, sans-serif', fontWeight: 700, color: '#1e293b', marginBottom: '0.5rem' }}>🔧 Installation IPTV Abidjan</h3>

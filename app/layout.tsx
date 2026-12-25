@@ -2,7 +2,6 @@ import type { Metadata } from 'next'
 import './globals.css'
 import { getOrganizationSchema, getWebSiteSchema } from '@/lib/schema'
 import WhatsAppButton from '@/components/WhatsAppButton'
-import SaleNotification from '@/components/SaleNotification'
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://iptvivoire.com'),
@@ -99,7 +98,6 @@ export default function RootLayout({
       <body>
         {children}
         <WhatsAppButton />
-        <SaleNotification />
       </body>
     </html>
   )

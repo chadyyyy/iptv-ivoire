@@ -21,12 +21,6 @@ const trialFaqs = [
   { q: "Quelle connexion internet faut-il pour l'essai ?", a: "Un minimum de 10 Mbps en 4G (Orange, MTN, Moov) pour la HD. 25 Mbps pour la 4K. En wifi, une connexion de 8 Mbps suffit pour regarder en HD." },
 ]
 
-const testimonials = [
-  { name: "Sékou T.", city: "Yopougon", text: "J'ai testé pendant 24h et la qualité m'a convaincu. Zéro coupure sur ma connexion Orange 4G. J'ai pris l'abonnement 3 mois direct !" },
-  { name: "Aminata C.", city: "Marcory", text: "Je voulais vérifier que les chaînes Canal+ marchaient bien avant de payer. L'essai m'a rassurée, tout était parfait." },
-  { name: "Jean-Marc B.", city: "Plateau", text: "Activation en 3 minutes. J'ai pu tester sur ma Smart TV et mon téléphone en même temps. Service sérieux." },
-]
-
 export default function EssaiGratuitPage() {
   const schema = getFAQSchema(trialFaqs.map(f => ({ question: f.q, answer: f.a })))
 
@@ -109,37 +103,6 @@ export default function EssaiGratuitPage() {
                   <div style={{ fontSize: '1.75rem', marginBottom: '0.75rem' }}>{item.icon}</div>
                   <h3 style={{ fontFamily: 'Outfit, sans-serif', fontWeight: 700, color: 'var(--color-text)', fontSize: '0.95rem', marginBottom: '0.5rem' }}>{item.title}</h3>
                   <p style={{ color: '#9CA3AF', fontSize: '0.85rem', lineHeight: 1.6 }}>{item.desc}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Testimonials */}
-        <section className="section">
-          <div className="container" style={{ maxWidth: '760px' }}>
-            <div style={{ textAlign: 'center', marginBottom: '2.5rem' }}>
-              <span className="section-label">Avis clients</span>
-              <h2 className="section-title" style={{ fontSize: 'clamp(1.4rem, 3.5vw, 2rem)' }}>Ils ont testé l&apos;essai gratuit</h2>
-            </div>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '1rem' }}>
-              {testimonials.map((t, i) => (
-                <div key={i} className="card" style={{ position: 'relative' }}>
-                  <div style={{ display: 'flex', gap: '0.25rem', marginBottom: '0.75rem' }}>
-                    {[1,2,3,4,5].map(s => (
-                      <span key={s} style={{ color: '#F59E0B', fontSize: '1rem' }}>★</span>
-                    ))}
-                  </div>
-                  <p style={{ color: '#9CA3AF', fontSize: '0.88rem', lineHeight: 1.7, fontStyle: 'italic', marginBottom: '1rem' }}>
-                    &ldquo;{t.text}&rdquo;
-                  </p>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                    <div style={{ width: 32, height: 32, background: 'linear-gradient(135deg, #F97316, #EA580C)', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'Outfit, sans-serif', fontWeight: 800, color: 'white', fontSize: '0.7rem' }}>{t.name.charAt(0)}</div>
-                    <div>
-                      <div style={{ fontFamily: 'Outfit, sans-serif', fontWeight: 700, color: 'var(--color-text)', fontSize: '0.85rem' }}>{t.name}</div>
-                      <div style={{ color: '#6B7280', fontSize: '0.75rem' }}>{t.city}</div>
-                    </div>
-                  </div>
                 </div>
               ))}
             </div>

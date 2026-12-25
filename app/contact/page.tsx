@@ -20,12 +20,6 @@ const contactFaqs = [
   { q: "Le support est-il disponible en Français ?", a: "Oui, notre équipe est 100% francophone. Nous assistons les clients en Côte d'Ivoire, au Sénégal, au Mali, au Burkina Faso et dans toute l'Afrique de l'Ouest." },
 ]
 
-const testimonials = [
-  { name: "Kouamé A.", city: "Abidjan", text: "J'ai eu un souci de configuration sur ma Smart TV Samsung. Le support m'a répondu en 3 minutes et tout fonctionnait en 10 minutes." },
-  { name: "Fatou D.", city: "Cocody", text: "Activation faite en 5 minutes après mon paiement Orange Money. L'équipe est très réactive et patiente." },
-  { name: "Ibrahim K.", city: "Bouaké", text: "J'ai contacté le support à 2h du matin pour un problème de buffering. Réponse immédiate et problème résolu." },
-]
-
 export default function ContactPage() {
   const schema = getFAQSchema(contactFaqs.map(f => ({ question: f.q, answer: f.a })))
 
@@ -88,37 +82,6 @@ export default function ContactPage() {
                   <div style={{ fontSize: '1.75rem', marginBottom: '0.75rem' }}>{item.icon}</div>
                   <h3 style={{ fontFamily: 'Outfit, sans-serif', fontWeight: 700, color: 'var(--color-text)', fontSize: '0.95rem', marginBottom: '0.5rem' }}>{item.title}</h3>
                   <p style={{ color: '#9CA3AF', fontSize: '0.85rem', lineHeight: 1.6 }}>{item.desc}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Testimonials */}
-        <section className="section" style={{ background: 'var(--color-surface-2)' }}>
-          <div className="container" style={{ maxWidth: '760px' }}>
-            <div style={{ textAlign: 'center', marginBottom: '2.5rem' }}>
-              <span className="section-label">Avis clients</span>
-              <h2 className="section-title" style={{ fontSize: 'clamp(1.4rem, 3.5vw, 2rem)' }}>Ce que disent nos clients du support</h2>
-            </div>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '1rem' }}>
-              {testimonials.map((t, i) => (
-                <div key={i} className="card" style={{ position: 'relative' }}>
-                  <div style={{ display: 'flex', gap: '0.25rem', marginBottom: '0.75rem' }}>
-                    {[1,2,3,4,5].map(s => (
-                      <span key={s} style={{ color: '#F59E0B', fontSize: '1rem' }}>★</span>
-                    ))}
-                  </div>
-                  <p style={{ color: '#9CA3AF', fontSize: '0.88rem', lineHeight: 1.7, fontStyle: 'italic', marginBottom: '1rem' }}>
-                    &ldquo;{t.text}&rdquo;
-                  </p>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                    <div style={{ width: 32, height: 32, background: 'linear-gradient(135deg, #F97316, #EA580C)', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'Outfit, sans-serif', fontWeight: 800, color: 'white', fontSize: '0.7rem' }}>{t.name.charAt(0)}</div>
-                    <div>
-                      <div style={{ fontFamily: 'Outfit, sans-serif', fontWeight: 700, color: 'var(--color-text)', fontSize: '0.85rem' }}>{t.name}</div>
-                      <div style={{ color: '#6B7280', fontSize: '0.75rem' }}>{t.city}</div>
-                    </div>
-                  </div>
                 </div>
               ))}
             </div>
